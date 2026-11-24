@@ -136,8 +136,32 @@ async function loadCases(){
   try{cases=await api('/api/cases');DEMO=false}
   catch{cases=JSON.parse(localStorage.getItem('sp_cases')||'null')||structuredClone(SEED);DEMO=true}
   renderStats();renderQueue();
-  const q=new URLSearchParams(location.search).get('case');
-  if(q){const c=cases.find(x=>x.id===q);if(c)showDoc(c,true)}
+  const params=new URLSearchParams(location.search);
+  const d=params.get('d'),q=params.get('case');
+  if(d){
+    let sc=null;
+    if(DEMO){try{sc=sanitizeCase(dec(d))}catch{}}
+    if(!sc)return toast('这张审批单不在本机，可能链接已失效');
+    let c=cases.find(x=>x.id===sc.id);
+    if(!c){cases.unshift(sc);saveLocal();c=sc;renderStats();renderQueue()}
+    showDoc(c,true);toast('这是朋友分享的审批单；你盖的章只保存在本机');
+  }else if(q){const c=cases.find(x=>x.id===q);if(c)showDoc(c,true);else toast('这张审批单不在本机，可能链接已失效')}
+}
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
+function sanitizeCase(o){
+  if(!o||typeof o!=='object')throw new Error('bad case');
+  const matter=String(o.matter??'').slice(0,60);
+  if(matter.length<1)throw new Error('bad case');
+  const amount=Math.max(0,Math.floor(Number(o.amount))||0);
+  const ts=Number(o.ts);
+  return{
+    id:/^SP\d{4,8}$/.test(String(o.id))?String(o.id):'SP'+Math.floor(1000+Math.random()*9000),
+    matter,cat:CATS.includes(o.cat)?o.cat:'其他',
+    applicant:String(o.applicant??'').slice(0,16)||'匿名申请人',
+    amount:Math.min(amount,1e9),ts:Number.isFinite(ts)&&ts>0?ts:Date.now(),
+    stamps:(Array.isArray(o.stamps)?o.stamps:[]).slice(-20).map(s=>({d:s&&s.d==='pass'?'pass':'reject',c:String((s&&s.c)??'').slice(0,40),ts:Date.now()}))
+  };
 }
 function saveLocal(){if(DEMO)localStorage.setItem('sp_cases',JSON.stringify(cases))}
 function verdict(c){const p=c.stamps.filter(s=>s.d==='pass').length,r=c.stamps.length-p;
@@ -160,7 +184,7 @@ function docHTML(c){
   return `<div class="doc" id="docEl">
     <div class="org">路 人 审 批 所</div>
     <div class="title">审 批 单</div>
-    <div class="no">编号 ${c.id} · ${new Date(c.ts).toLocaleString('zh-CN',{hour12:false})}</div>
+    <div class="no">编号 ${esc(c.id)} · ${new Date(c.ts).toLocaleString('zh-CN',{hour12:false})}</div>
     <table><tr><td class="k">申请人</td><td>${esc(c.applicant)}</td><td class="k">分类</td><td>${esc(c.cat)}</td></tr>
     <tr><td class="k">申请事项</td><td colspan="3">${esc(c.matter)}</td></tr>
     ${c.amount?`<tr><td class="k">涉及金额</td><td colspan="3">¥${Number(c.amount).toLocaleString()}${v.result==='rejected'?' · <b style="color:#1d7a3a">本单已为你省下这笔钱</b>':v.result==='approved'?' · <b style="color:var(--red)">本所批准你剁手</b>':''}</td></tr>`:''}</table>
@@ -171,17 +195,23 @@ function docHTML(c){
     <div class="foot">本批复由路过的陌生人作出 · 不具法律效力，只具快乐效力</div>
   </div>
   <div class="actions">
-    <button class="btn red small" onclick="makePoster('${c.id}')">📸 生成审批单图片</button>
-    <button class="btn ghost small" onclick="shareCase('${c.id}')">🔗 复制链接喊朋友来盖章</button>
-    <button class="btn ghost small" onclick="document.querySelector('#myDoc').classList.add('hidden');history.replaceState(null,'',location.pathname)">关闭</button>
+    <button class="btn red small" data-poster="${esc(c.id)}">📸 生成审批单图片</button>
+    <button class="btn ghost small" data-share="${esc(c.id)}">🔗 复制链接喊朋友来盖章</button>
+    <button class="btn ghost small" data-close>关闭</button>
   </div>`;
 }
 function showDoc(c,scroll){
   const el=$('#myDoc');el.innerHTML=docHTML(c);el.classList.remove('hidden');
+  el.querySelectorAll('[data-poster]').forEach(b=>b.onclick=()=>makePoster(b.dataset.poster));
+  el.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>shareCase(b.dataset.share));
+  el.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{el.classList.add('hidden');history.replaceState(null,'',location.pathname)});
   if(scroll)el.scrollIntoView({behavior:'smooth',block:'center'});
 }
 window.shareCase=function(id){
-  const url=location.origin+location.pathname+'?case='+id;
+  const c=cases.find(x=>x.id===id);
+  const url=DEMO&&c
+    ?location.origin+location.pathname+'?d='+enc({id:c.id,matter:c.matter,cat:c.cat,applicant:c.applicant,amount:c.amount,ts:c.ts,stamps:c.stamps.slice(-20).map(x=>({d:x.d,c:String(x.c).slice(0,40)}))})
+    :location.origin+location.pathname+'?case='+encodeURIComponent(id);
   const done=()=>toast('链接已复制！发给朋友，让他们来给你盖章（或拆台）');
   if(navigator.share){navigator.share({title:'路人审批所',text:'我提交了一件小事给全网审批，快来盖章！',url}).catch(()=>{})}
   else if(navigator.clipboard){navigator.clipboard.writeText(url).then(done)}
@@ -239,14 +269,14 @@ function renderQueue(){
     const div=document.createElement('div');div.className='queue-item';
     div.innerHTML=`<div class="matter">${esc(c.matter)}</div>
       <div class="meta">申请人 ${esc(c.applicant)} · ${esc(c.cat)} · 已有 ${v.total} 人盖章（通过 ${v.pass} / 驳回 ${v.reject}）</div>
-      ${stamped?`<div class="meta" style="color:#1d7a3a">✓ 你已盖章：${stamped==='pass'?'通过':'驳回'} · <a href="#" data-view="${c.id}">看审批单</a></div>`:`
+      ${stamped?`<div class="meta" style="color:#1d7a3a">✓ 你已盖章：${stamped==='pass'?'通过':'驳回'} · <a href="#" data-view="${esc(c.id)}">看审批单</a></div>`:`
       <div class="stampbox">
-        <div class="row"><input type="text" maxlength="40" placeholder="留一句神评论（可空）" id="in-${c.id}">
-        <button class="passbtn" data-pass="${c.id}">🈴 通过</button>
-        <button class="rejbtn" data-rej="${c.id}">驳回</button></div>
-        <div class="quick">${QUICK_PASS.map(t=>`<span data-qp="${c.id}" data-t="${t}">${t}</span>`).join('')}${QUICK_REJ.map(t=>`<span data-qr="${c.id}" data-t="${t}">${t}</span>`).join('')}</div>
+        <div class="row"><input type="text" maxlength="40" placeholder="留一句神评论（可空）" id="in-${esc(c.id)}">
+        <button class="passbtn" data-pass="${esc(c.id)}">🈴 通过</button>
+        <button class="rejbtn" data-rej="${esc(c.id)}">驳回</button></div>
+        <div class="quick">${QUICK_PASS.map(t=>`<span data-qp="${esc(c.id)}" data-t="${t}">${t}</span>`).join('')}${QUICK_REJ.map(t=>`<span data-qr="${esc(c.id)}" data-t="${t}">${t}</span>`).join('')}</div>
       </div>`}
-      ${stamped?'':`<div class="meta" style="margin-top:8px"><a href="#" data-view="${c.id}">围观这张审批单 →</a></div>`}`;
+      ${stamped?'':`<div class="meta" style="margin-top:8px"><a href="#" data-view="${esc(c.id)}">围观这张审批单 →</a></div>`}`;
     q.appendChild(div);
   });
   q.querySelectorAll('[data-pass]').forEach(b=>b.onclick=()=>doStamp(b.dataset.pass,'pass'));
@@ -256,12 +286,15 @@ function renderQueue(){
   q.querySelectorAll('[data-view]').forEach(b=>b.onclick=e=>{e.preventDefault();showDoc(cases.find(x=>x.id===b.dataset.view),true)});
 }
 async function doStamp(id,d,quick){
-  const inp=document.querySelector('#in-'+id);
+  const inp=document.getElementById('in-'+id);
   const comment=quick||(inp?inp.value.trim():'')||'阅。';
+  if(!DEMO){
+    try{const nc=await api('/api/cases/'+id+'/stamp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({d,c:comment})});
+      const i=cases.findIndex(x=>x.id===id);if(i>=0)cases[i]=nc;}
+    catch{toast('盖章没有成功，稍后再试');return}
+  }
+  else{const c=cases.find(x=>x.id===id);if(!c)return;c.stamps.push({d,c:comment,ts:Date.now()});saveLocal()}
   myStamps[id]=d;localStorage.setItem('sp_mine',JSON.stringify(myStamps));
-  if(!DEMO){try{const nc=await api('/api/cases/'+id+'/stamp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({d,c:comment})});
-    const i=cases.findIndex(x=>x.id===id);cases[i]=nc;}catch{}}
-  else{const c=cases.find(x=>x.id===id);c.stamps.push({d,c:comment,ts:Date.now()});saveLocal()}
   renderStats();renderQueue();toast(d==='pass'?'🈴 已盖章：通过！':'已驳回，毫不留情');
   const c=cases.find(x=>x.id===id);if(c&&verdict(c).total>=3)showDoc(c,true);
 }
