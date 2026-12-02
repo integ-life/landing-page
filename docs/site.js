@@ -131,6 +131,23 @@ for (const [locale, obsidianGuide] of Object.entries(obsidianCopy)) {
   Object.assign(copy[locale], {obsidianGuide});
 }
 
+// First-screen shortcuts under the hero: label, then Games, Lab, Tools, App.
+const startCopy = {
+  en: ["Start here", "Games", "Lab", "Tools", "App"],
+  "zh-CN": ["从这里开始", "游戏", "实验室", "工具", "应用"],
+  es: ["Empieza aquí", "Juegos", "Lab", "Herramientas", "App"],
+  fr: ["Commencez ici", "Jeux", "Labo", "Outils", "App"],
+  de: ["Hier starten", "Spiele", "Labor", "Werkzeuge", "App"],
+  id: ["Mulai di sini", "Gim", "Lab", "Alat", "Aplikasi"],
+  vi: ["Bắt đầu từ đây", "Trò chơi", "Lab", "Công cụ", "Ứng dụng"],
+  th: ["เริ่มที่นี่", "เกม", "แล็บ", "เครื่องมือ", "แอป"],
+  ja: ["ここから", "ゲーム", "ラボ", "ツール", "アプリ"],
+  ko: ["여기서 시작", "게임", "랩", "도구", "앱"],
+};
+for (const [locale, [startLabel, startGames, startLab, startTools, startApp]] of Object.entries(startCopy)) {
+  Object.assign(copy[locale], {startLabel, startGames, startLab, startTools, startApp});
+}
+
 // One primary verb per card, a badge only where using the product needs an account,
 // and a note that Investment is written in Chinese.
 const cardCopy = {

@@ -19,7 +19,21 @@
   mask-image: radial-gradient(ellipse closest-side, #000 82%, transparent 100%);
 }
 .portal .manifesto { background: color-mix(in srgb, var(--paper-deep) 45%, var(--paper)); }
-.portal .eyebrow { font-size: .68rem; letter-spacing: .16em; }
+.portal .eyebrow { font-size: .68rem; letter-spacing: .16em; color: #b0371f; }
+:root[data-integ-theme="dark"] .portal .eyebrow { color: #f27a62; }
+.portal .hero-start { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.75rem; }
+.portal .hero-start-label {
+  flex-basis: 100%; margin: 0 0 .1rem; color: var(--muted);
+  font-family: "SFMono-Regular", Consolas, monospace; font-size: .68rem; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase;
+}
+.portal .hero-start a {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: .45rem 1.1rem;
+  border: 1px solid var(--ink); border-radius: 999px; color: var(--ink);
+  font-weight: 600; text-decoration: none;
+}
+.portal .hero-start a:first-of-type { background: var(--ink); color: var(--paper); }
+.portal .hero-start a:hover, .portal .hero-start a:focus-visible { background: var(--ink); color: var(--paper); }
 .portal .products { padding-block: clamp(3rem, 7vw, 6rem); }
 .portal .section-heading { gap: 1.5rem 3rem; }
 .portal .section-note { font-size: .9rem; }
@@ -93,6 +107,13 @@
   .portal .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .portal .product-card { padding: 1.25rem; }
   .portal .card-index { top: 1.9rem; right: 1.9rem; }
+}
+@media (max-width: 47.99rem) {
+  .portal .hero { min-height: 0; padding-block: 1.75rem 2.5rem; }
+  .portal .hero h1 { margin: .9rem 0 1rem; }
+  .portal .hero-lede { font-size: 1rem; line-height: 1.55; }
+  .portal .hero-start { margin-top: 1.25rem; }
+  .portal .hero-illustration { width: min(100%, 15rem); margin-top: 1.5rem; }
 }
 @media (max-width: 25rem) {
   .portal h1 { font-size: clamp(2.6rem, 12vw, 3.1rem); }
