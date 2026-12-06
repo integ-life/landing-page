@@ -167,7 +167,7 @@ for (const [locale, [open, badgeAccount, chineseOnly]] of Object.entries(cardCop
   copy[locale].investmentDescription += chineseOnly;
 }
 
-// Descriptions copied from the pinned 0.6.0 registry for the portal's ten locales.
+// Descriptions copied from the pinned 0.6.1 registry for the portal's ten locales.
 const familyDescriptions = {
   "en": {
     "thingsDescription": "Catalog belongings and find where they are stored.",
