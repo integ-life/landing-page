@@ -131,6 +131,23 @@ for (const [locale, obsidianGuide] of Object.entries(obsidianCopy)) {
   Object.assign(copy[locale], {obsidianGuide});
 }
 
+// Link list under the directory: other public sites and the stress-relief toys.
+const moreCopy = {
+  en: ["ALSO ON INTEG.LIFE", "More sites and small things to try.", "Sites", "Stress-relief toys"],
+  "zh-CN": ["INTEG.LIFE 上的更多内容", "更多站点和可以随手一试的小东西。", "站点", "解压小玩具"],
+  es: ["TAMBIÉN EN INTEG.LIFE", "Más sitios y pequeñas cosas para probar.", "Sitios", "Juguetes antiestrés"],
+  fr: ["AUSSI SUR INTEG.LIFE", "D’autres sites et de petites choses à essayer.", "Sites", "Jouets anti-stress"],
+  de: ["AUCH AUF INTEG.LIFE", "Weitere Seiten und kleine Dinge zum Ausprobieren.", "Seiten", "Anti-Stress-Spielzeuge"],
+  id: ["JUGA DI INTEG.LIFE", "Situs lain dan hal-hal kecil untuk dicoba.", "Situs", "Mainan pereda stres"],
+  vi: ["CŨNG CÓ TRÊN INTEG.LIFE", "Thêm trang web và những thứ nhỏ để thử.", "Trang web", "Đồ chơi giải tỏa căng thẳng"],
+  th: ["มีบน INTEG.LIFE ด้วย", "เว็บไซต์อื่น ๆ และของเล่นเล็ก ๆ ให้ลอง", "เว็บไซต์", "ของเล่นคลายเครียด"],
+  ja: ["INTEG.LIFE のほかのページ", "ほかのサイトと、気軽に試せる小さなもの。", "サイト", "ストレス解消トイ"],
+  ko: ["INTEG.LIFE의 다른 곳", "더 많은 사이트와 가볍게 해 볼 작은 것들.", "사이트", "스트레스 해소 장난감"],
+};
+for (const [locale, [moreEyebrow, moreTitle, moreSitesLabel, moreToysLabel]] of Object.entries(moreCopy)) {
+  Object.assign(copy[locale], {moreEyebrow, moreTitle, moreSitesLabel, moreToysLabel});
+}
+
 // First-screen shortcuts under the hero: label, then Games, Lab, Tools, App.
 const startCopy = {
   en: ["Start here", "Games", "Lab", "Tools", "App"],

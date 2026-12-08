@@ -120,3 +120,19 @@
   .portal .manifesto p { padding-inline: .75rem; }
   .portal .identity-visual { gap: .75rem; }
 }
+/* Link list of the other public sites and the stress-relief toys. */
+.portal .more-sites { padding-block: 0 clamp(3rem, 7vw, 6rem); }
+.portal .more-sites h2 { margin: .5rem 0 2rem; font-size: clamp(1.9rem, 5vw, 3rem); }
+.portal .more-groups { display: grid; gap: 2rem; }
+.portal .more-group h3 {
+  margin: 0 0 .75rem; color: var(--muted);
+  font-family: "SFMono-Regular", Consolas, monospace; font-size: .68rem; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase;
+}
+.portal .more-list { display: grid; gap: .45rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+.portal .more-list a { color: var(--ink); font-weight: 600; text-underline-offset: .2rem; }
+.portal .more-domain { color: var(--muted); font-size: .8rem; }
+.portal .more-list-toys { grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
+@media (min-width: 48rem) {
+  .portal .more-groups { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+}

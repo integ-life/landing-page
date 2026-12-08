@@ -1,0 +1,71 @@
+# Integ Life
+
+> Integ Life (integ.life) is a family of small, focused web products made by one maker: browser games and stress-relief toys, learning tools, utilities, and a few account-based apps that share one Integ.Life sign-in. Each product lives on its own subdomain of integ.life. The public games, toys and tools open in the browser without an account.
+
+This file lists the public sites. Each line gives the address and what the site does, taken from that site's own page.
+
+## Products
+
+- [Integ.Life App](https://app.integ.life/): notes, tasks, people, money, calendar and time tracking in one connected app. Needs an Integ.Life account.
+- [Lingulet](https://lang.integ.life/): language learning built from what you want to read; turns readings into lessons with tappable vocabulary and quick checks.
+- [Integ-Chat](https://chat.integ.life/): rooms and direct messages where people and AI agents work together through messages, threads, files, canvases and tasks. Needs an account.
+- [Chinese Chess · 中国象棋](https://chinese-chess.integ.life/): learn and play Xiangqi with courses, engines, analysis, online matches and a synced game library.
+- [Integ Chess](https://chess.integ.life/): mate-in-one chess puzzles on the page and a free board to play an easy bot or a friend on one screen, no account; signed-in players get Stockfish, analysis and online games.
+- [Snake Arena](https://snake.integ.life/): real-time multiplayer Snake with territory painting, co-op challenges, shared rooms and reconnectable play.
+- [Integ Games](https://games.integ.life/): small original browser games for any screen, each explained in ten seconds; also lists the stress-relief toys below.
+- [Integ Tools](https://tools.integ.life/): browser utilities and practical calculators in seven interface languages that process inputs locally.
+- [Integ Lab](https://lab.integ.life/): small web experiments: toys, puzzles, visual essays and little tools that open straight into play, no sign-up.
+- [Visual · 知识索引](https://visual.integ.life/): interactive pages that turn hard ideas into something you can play with (mostly in Chinese).
+- [Say the Elements](https://elements.integ.life/): a talking periodic table; hear all 118 element names in American and British English, with IPA, Chinese names and a listening quiz.
+- [3D Model Viewer](https://3d.integ.life/): open STL, 3MF, GLB/glTF and FBX files in the browser, free, without uploading the file.
+- [And Then?](https://story.integ.life/): a voice storyteller for children aged 3 to 10; the child talks and the story answers out loud and follows what they say.
+- [Hopmodo](https://fitness.integ.life/): movement games for kids and adults that use the camera to jump, squat and play.
+- [Things](https://things.integ.life/): keep a record of your belongings and where they are stored, with photo recognition and custom categories. Needs an account.
+- [Field Notes](https://blog.integ.life/): bilingual product stories, practical notes and experiments from across the Integ.Life family.
+- [Investment](https://integ.life/investment/): a Chinese-language options research page with model-only SPY Wheel backtests and their cash flows; research, not live market data.
+
+## Stress-relief toys
+
+Free one-screen browser toys, each on its own subdomain. No sign-up, no download, mouse or touch.
+
+- [Charge Burst](https://charge.integ.life/): hold to annoy a pufferfish until it puffs up and blows its spines off.
+- [Void Harvest](https://void.integ.life/): your cursor is a black hole that swallows socks, receipts, client emails and Monday.
+- [Glass Smash](https://smash.integ.life/): smash a pane of glass with the word you hate written on it.
+- [Chain Pop](https://pop.integ.life/): a sheet of bubble wrap that never runs out.
+- [Knock on Wood](https://knock.integ.life/): tap a wooden fish. Merit +1.
+- [Lap Cat](https://purr.integ.life/): pet a soft, purring cat on your screen.
+- [Squishy Bun](https://squish.integ.life/): squeeze a soft mochi bun.
+- [Scratch That](https://scratch.integ.life/): scratch the silver off a card.
+- [Peel Off](https://peel.integ.life/): peel the film off a brand-new phone.
+- [Give It a Twirl](https://twirl.integ.life/): spin a new skirt on a dress form and watch the hem fly out.
+- [Tablecloth Trick](https://yoink.integ.life/): whip a silk tablecloth out from under the bowls.
+- [Smooth as Silk](https://silk.integ.life/): drag a silk curtain at an open window and watch it fall back.
+- [Crispy Squish](https://crunch.integ.life/): crack the fried crust off a squishy.
+- [Rubber Stamp](https://stamp.integ.life/): swipe a memo away and stamp it.
+- [Perfect Pour](https://pour.integ.life/): pour a beer, seven parts beer to three parts foam.
+- [Light the Fuse](https://boom.integ.life/): strike a match and light a string of firecrackers.
+- [Zip It](https://zip.integ.life/): pull a zip and hear every tooth.
+- [Knife Skills](https://chop.integ.life/): slice a cucumber thin and even for a grading chef.
+- [The Middle Scoop](https://scoop.integ.life/): half a watermelon and a spoon.
+- [Skipping Stones](https://skip.integ.life/): skip stones across a lake at dusk.
+- [Roll It Out](https://roll.integ.life/): roll out dumpling wrappers.
+- [Worry Walnuts](https://pan.integ.life/): circle your finger to roll a pair of walnuts that darken over time.
+- [Snip and Unfold](https://snip.integ.life/): cut folded red paper and unfold the pattern.
+- [Pass It Down](https://clack.integ.life/): a Newton's cradle labelled with the org chart.
+- [Unbothered](https://stack.integ.life/): stack mandarins on a capybara's head.
+- [Sweep Up](https://sweep.integ.life/): sweep seed shells into the dustpan.
+- [Blow on It](https://cart.integ.life/): blow on a game cartridge until it starts.
+- [Keep Cool](https://fan.integ.life/): wave away relatives' questions with a folding fan.
+- [Wind It Up](https://hop.integ.life/): wind a tin frog and stop it on the chalk line.
+- [Fogged Up](https://fog.integ.life/): draw on a fogged bus window.
+- [Thread the Needle](https://thread.integ.life/): bring a shaking thread to the eye of a needle.
+- [Clean Break](https://split.integ.life/): pull a pair of disposable chopsticks apart.
+- [Tangled Again](https://knot.integ.life/): untangle wired earphones.
+- [Keep It Up](https://kick.integ.life/): keep a feather shuttlecock in the air.
+- [Still Up?](https://sneak.integ.life/): read under the quilt and go dark when the corridor light comes on.
+- [It'll Fit](https://pack.integ.life/): pack the car boot while Mum keeps bringing one more thing.
+
+## About
+
+- [integ.life](https://integ.life/): directory of the whole family.
+- [Brand resources](https://integ.life/brand/): logos and brand files.
