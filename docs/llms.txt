@@ -1,6 +1,6 @@
 # Integ Life
 
-> Integ Life (integ.life) is a family of small, focused web products made by one maker: browser games and stress-relief toys, learning tools, utilities, and a few account-based apps that share one Integ.Life sign-in. Each product lives on its own subdomain of integ.life. The public games, toys and tools open in the browser without an account.
+> Integ Life (integ.life) is a family of small, focused web products: browser games and stress-relief toys, learning tools, utilities, and a few account-based apps that share one Integ.Life sign-in. Each product lives on its own subdomain of integ.life. The public games, toys and tools open in the browser without an account.
 
 This file lists the public sites. Each line gives the address and what the site does, taken from that site's own page.
 
