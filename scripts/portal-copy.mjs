@@ -218,21 +218,21 @@ for (const [locale, [visualTitle, visualDescription]] of Object.entries(visualCo
   Object.assign(copy[locale], {visualTitle, visualDescription});
 }
 
-// The stress-relief toys section under the Games card: eyebrow, title, note.
+// The stress-relief toys section under the Games card: eyebrow, title, note, and the button that shows all toys on narrow screens.
 const toysCopy = {
-  en: ["GAMES / TOYS", "Stress-relief toys.", "36 one-screen browser toys, each on its own subdomain. No sign-up, no download, mouse or touch."],
-  "zh-CN": ["游戏 / 小玩具", "解压小玩具。", "36 个一屏就能玩的浏览器小玩具，每个都有自己的子域名。不用注册，不用下载，鼠标或手指都行。"],
-  es: ["JUEGOS / JUGUETES", "Juguetes antiestrés.", "36 juguetes de una sola pantalla para el navegador, cada uno en su propio subdominio. Sin registro, sin descargas, con ratón o con el dedo."],
-  fr: ["JEUX / JOUETS", "Jouets anti-stress.", "36 jouets d’un seul écran dans le navigateur, chacun sur son sous-domaine. Sans inscription ni téléchargement, à la souris ou au doigt."],
-  de: ["SPIELE / SPIELZEUG", "Anti-Stress-Spielzeuge.", "36 Browser-Spielzeuge auf einem Bildschirm, jedes auf seiner eigenen Subdomain. Ohne Anmeldung, ohne Download, mit Maus oder Finger."],
-  id: ["GIM / MAINAN", "Mainan pereda stres.", "36 mainan browser satu layar, masing-masing di subdomainnya sendiri. Tanpa daftar, tanpa unduh, pakai mouse atau sentuhan."],
-  vi: ["TRÒ CHƠI / ĐỒ CHƠI", "Đồ chơi giải tỏa căng thẳng.", "36 món đồ chơi trên trình duyệt, mỗi món gói gọn trong một màn hình và có tên miền con riêng. Không cần đăng ký, không cần tải về, dùng chuột hay cảm ứng đều được."],
-  th: ["เกม / ของเล่น", "ของเล่นคลายเครียด", "ของเล่นบนเบราว์เซอร์ 36 ชิ้น หน้าจอเดียวจบ แต่ละชิ้นมีซับโดเมนของตัวเอง ไม่ต้องสมัคร ไม่ต้องดาวน์โหลด ใช้เมาส์หรือนิ้วก็ได้"],
-  ja: ["ゲーム / トイ", "ストレス解消トイ。", "1画面で遊べるブラウザトイが36個。それぞれ専用のサブドメインで、登録もダウンロードも不要。マウスでも指でも。"],
-  ko: ["게임 / 장난감", "스트레스 해소 장난감.", "한 화면으로 끝나는 브라우저 장난감 36개. 각각 자체 서브도메인에 있고, 가입도 다운로드도 필요 없이 마우스나 손가락으로 즐겨요."],
+  en: ["GAMES / TOYS", "Stress-relief toys.", "36 one-screen browser toys, each on its own subdomain. No sign-up, no download, mouse or touch.", "Show all 36 toys"],
+  "zh-CN": ["游戏 / 小玩具", "解压小玩具。", "36 个一屏就能玩的浏览器小玩具，每个都有自己的子域名。不用注册，不用下载，鼠标或手指都行。", "展开全部 36 个"],
+  es: ["JUEGOS / JUGUETES", "Juguetes antiestrés.", "36 juguetes de una sola pantalla para el navegador, cada uno en su propio subdominio. Sin registro, sin descargas, con ratón o con el dedo.", "Ver los 36 juguetes"],
+  fr: ["JEUX / JOUETS", "Jouets anti-stress.", "36 jouets d’un seul écran dans le navigateur, chacun sur son sous-domaine. Sans inscription ni téléchargement, à la souris ou au doigt.", "Voir les 36 jouets"],
+  de: ["SPIELE / SPIELZEUG", "Anti-Stress-Spielzeuge.", "36 Browser-Spielzeuge auf einem Bildschirm, jedes auf seiner eigenen Subdomain. Ohne Anmeldung, ohne Download, mit Maus oder Finger.", "Alle 36 Spielzeuge zeigen"],
+  id: ["GIM / MAINAN", "Mainan pereda stres.", "36 mainan browser satu layar, masing-masing di subdomainnya sendiri. Tanpa daftar, tanpa unduh, pakai mouse atau sentuhan.", "Lihat semua 36 mainan"],
+  vi: ["TRÒ CHƠI / ĐỒ CHƠI", "Đồ chơi giải tỏa căng thẳng.", "36 món đồ chơi trên trình duyệt, mỗi món gói gọn trong một màn hình và có tên miền con riêng. Không cần đăng ký, không cần tải về, dùng chuột hay cảm ứng đều được.", "Xem cả 36 đồ chơi"],
+  th: ["เกม / ของเล่น", "ของเล่นคลายเครียด", "ของเล่นบนเบราว์เซอร์ 36 ชิ้น หน้าจอเดียวจบ แต่ละชิ้นมีซับโดเมนของตัวเอง ไม่ต้องสมัคร ไม่ต้องดาวน์โหลด ใช้เมาส์หรือนิ้วก็ได้", "ดูของเล่นทั้งหมด 36 ชิ้น"],
+  ja: ["ゲーム / トイ", "ストレス解消トイ。", "1画面で遊べるブラウザトイが36個。それぞれ専用のサブドメインで、登録もダウンロードも不要。マウスでも指でも。", "36個すべて表示"],
+  ko: ["게임 / 장난감", "스트레스 해소 장난감.", "한 화면으로 끝나는 브라우저 장난감 36개. 각각 자체 서브도메인에 있고, 가입도 다운로드도 필요 없이 마우스나 손가락으로 즐겨요.", "36개 모두 보기"],
 };
-for (const [locale, [toysEyebrow, toysTitle, toysNote]] of Object.entries(toysCopy)) {
-  Object.assign(copy[locale], {toysEyebrow, toysTitle, toysNote});
+for (const [locale, [toysEyebrow, toysTitle, toysNote, toysShowAll]] of Object.entries(toysCopy)) {
+  Object.assign(copy[locale], {toysEyebrow, toysTitle, toysNote, toysShowAll});
 }
 
 // The toys, by subdomain, in the order of the toys' own More menu. Card keys: toyName_<host>, toyLine_<host>.

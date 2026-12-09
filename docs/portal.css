@@ -152,6 +152,17 @@
 @media (min-width: 60rem) { .portal .toy-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; } }
 @media (min-width: 76rem) { .portal .toy-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .portal .toy-card { transition: none; } .portal .toy-card:hover { transform: none; } }
+/* Narrow screens: the first 8 toys, then a CSS-only "Show all" (every card stays in the HTML). */
+.portal .toys-more { display: none; }
+@media (max-width: 59.99rem) {
+  .portal .toys-toggle:not(:checked) ~ .toy-grid > li:nth-child(n + 9) { display: none; }
+  .portal .toys-toggle:not(:checked) ~ .toys-more {
+    display: flex; align-items: center; justify-content: center; width: 100%; min-height: 2.75rem;
+    margin-top: 1rem; padding: .5rem 1rem; border: 1px solid var(--ink); border-radius: 999px;
+    color: var(--ink); font-weight: 600; cursor: pointer;
+  }
+  .portal .toys-toggle:focus-visible ~ .toys-more { outline: 2px solid var(--ink); outline-offset: 3px; }
+}
 
 /* Link list of the other public sites. */
 .portal .more-sites { padding-block: 0 clamp(3rem, 7vw, 6rem); }
