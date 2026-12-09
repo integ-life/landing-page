@@ -44,6 +44,25 @@
     }
   }
 
+  /**
+   * Internal visits (the owner's own devices). `?internal=1` on any family page writes the cookie `integ_internal=1`
+   * for the whole of .integ.life (two years); `?internal=0` removes it. Returns true while the cookie is set: the
+   * page then loads neither GA nor the container and sends nothing. Every site's GA code runs the same check
+   * first, before it queues anything (this file loads after the page's GA code, so that code keeps its own copy).
+   */
+  function internalVisit(win = window) {
+    try {
+      const flag = new URLSearchParams(win.location.search).get('internal');
+      const cookie = (value, age) =>
+        (win.document.cookie = `integ_internal=${value}; Domain=.integ.life; Path=/; Max-Age=${age}; SameSite=Lax; Secure`);
+      if (flag === '0') cookie('', 0);
+      else if (flag !== null) cookie('1', 63072000);
+      return /(?:^|;\s*)integ_internal=1(?:;|$)/.test(win.document.cookie);
+    } catch {
+      return false;
+    }
+  }
+
   let w = null;
   let site = null;
   let scrolled = [];
@@ -83,7 +102,7 @@
   /** Call once, on the production host only, after the page's own gtag config + page_view are queued. */
   function startGtm(s, win = window) {
     const ww = win;
-    if (!GTM_ID || ww.integGtmStarted || ww.top !== ww.self) return;
+    if (!GTM_ID || ww.integGtmStarted || ww.top !== ww.self || internalVisit(ww)) return;
     ww.integGtmStarted = true;
     w = ww;
     site = s;
@@ -216,5 +235,5 @@
     else ww.addEventListener('load', idle, { once: true });
   }
 
-  window.integGtm = { start: startGtm, page: gtmPage, event: gtmEvent, linkEvent, errorText, GTM_ID };
+  window.integGtm = { start: startGtm, page: gtmPage, event: gtmEvent, internal: internalVisit, linkEvent, errorText, GTM_ID };
 })();

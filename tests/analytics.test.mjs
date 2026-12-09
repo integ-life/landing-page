@@ -5,15 +5,62 @@ import vm from 'node:vm';
 
 const source = readFileSync(new URL('../docs/analytics.js', import.meta.url), 'utf8');
 
-function run({ hostname = 'integ.life', pathname = '/', search = '', referrer = '' } = {}) {
+function run({ hostname = 'integ.life', pathname = '/', search = '', referrer = '', cookies = {} } = {}) {
   const scripts = [];
   const window = {};
   window.top = window.self = window;
-  const document = { referrer, createElement: () => ({}), head: { append: (s) => scripts.push(s) } };
+  // document.cookie with the browser's shape: writes are "name=value; attributes", reads are "a=1; b=2"
+  const jar = new Map(Object.entries(cookies));
+  const writes = [];
+  const document = {
+    referrer,
+    createElement: () => ({}),
+    head: { append: (s) => scripts.push(s) },
+    get cookie() { return [...jar].map(([k, v]) => `${k}=${v}`).join('; '); },
+    set cookie(s) {
+      writes.push(s);
+      const [k, v] = s.split(';')[0].split('=');
+      if (/;\s*Max-Age=0(?:;|$)/.test(s)) jar.delete(k);
+      else jar.set(k, v);
+    },
+  };
   vm.runInNewContext(source, { window, document, location: { hostname, pathname, search }, URL, URLSearchParams });
   const commands = Array.from(window.dataLayer || [], (c) => Array.from(c));
-  return { scripts, commands, view: commands.find((c) => c[0] === 'event')?.[2] };
+  return { scripts, commands, view: commands.find((c) => c[0] === 'event')?.[2], jar, writes };
 }
+
+test('internal devices: ?internal=1 sets the family cookie and nothing loads; ?internal=0 clears it', () => {
+  const on = run({ search: '?internal=1&utm_source=a' });
+  assert.deepEqual(on.writes, ['integ_internal=1; Domain=.integ.life; Path=/; Max-Age=63072000; SameSite=Lax; Secure']);
+  assert.equal(on.scripts.length, 0);
+  assert.equal(on.commands.length, 0);
+
+  const later = run({ cookies: { theme: 'dark', integ_internal: '1' } });
+  assert.equal(later.scripts.length, 0);
+  assert.equal(later.commands.length, 0);
+  assert.deepEqual(later.writes, []);
+
+  const off = run({ search: '?internal=0', cookies: { integ_internal: '1' } });
+  assert.deepEqual(off.writes, ['integ_internal=; Domain=.integ.life; Path=/; Max-Age=0; SameSite=Lax; Secure']);
+  assert.equal(off.jar.has('integ_internal'), false);
+  assert.equal(off.scripts.length, 2);
+  assert.equal(off.view.send_to, 'G-S3SWEL5RC8');
+
+  for (const value of ['0', '11', '']) assert.equal(run({ cookies: { integ_internal: value } }).scripts.length, 2);
+});
+
+test('analytics.js keeps an identical copy of the check in integ-gtm.js (it runs before that file loads)', () => {
+  const gtm = readFileSync(new URL('../docs/integ-gtm.js', import.meta.url), 'utf8');
+  for (const s of [
+    '`integ_internal=${value}; Domain=.integ.life; Path=/; Max-Age=${age}; SameSite=Lax; Secure`',
+    "if (flag === '0') cookie('', 0);",
+    "else if (flag !== null) cookie('1', 63072000);",
+    'return /(?:^|;\\s*)integ_internal=1(?:;|$)/.test(',
+  ]) {
+    assert.ok(source.includes(s), `analytics.js: ${s}`);
+    assert.ok(gtm.includes(s), `integ-gtm.js: ${s}`);
+  }
+});
 
 test('external referrer origin and utm tags are kept; other parameters are dropped', () => {
   const { view, commands } = run({ search: '?utm_source=sitecheck&utm_medium=test&foo=bar', referrer: 'https://www.google.com/search?q=x' });
@@ -38,7 +85,7 @@ test('previews do not load Google', () => {
 
 test('production loads gtag and the family GTM loader, which gets the sanitized page and never a page_view', () => {
   const { scripts } = run({ search: '?utm_source=a&foo=bar', referrer: 'https://www.google.com/search?q=x' });
-  assert.deepEqual(scripts.map((s) => s.src), ['https://www.googletagmanager.com/gtag/js?id=G-S3SWEL5RC8', '/integ-gtm.js?v=2']);
+  assert.deepEqual(scripts.map((s) => s.src), ['https://www.googletagmanager.com/gtag/js?id=G-S3SWEL5RC8', '/integ-gtm.js?v=3']);
 
   // run the loader itself in a bare window, then let analytics.js' onload start it
   const gtmSource = readFileSync(new URL('../docs/integ-gtm.js', import.meta.url), 'utf8');

@@ -1,6 +1,22 @@
 // Production page counts only. Never send fragments or user content; of the query string only utm tags are kept.
 (() => {
   if (location.hostname !== 'integ.life' || window.top !== window.self || window.integAnalyticsStarted) return;
+  // Internal visits (the owner's own devices): a copy of internalVisit() in integ-gtm.js, kept here because that
+  // file loads later (onload below). Same cookie string, same regex. ?internal=1 writes integ_internal=1 for all of
+  // .integ.life, ?internal=0 removes it; while it is set nothing loads: no gtag, no gtag.js, no container.
+  const internalVisit = () => {
+    try {
+      const flag = new URLSearchParams(location.search).get('internal');
+      const cookie = (value, age) =>
+        (document.cookie = `integ_internal=${value}; Domain=.integ.life; Path=/; Max-Age=${age}; SameSite=Lax; Secure`);
+      if (flag === '0') cookie('', 0);
+      else if (flag !== null) cookie('1', 63072000);
+      return /(?:^|;\s*)integ_internal=1(?:;|$)/.test(document.cookie);
+    } catch {
+      return false;
+    }
+  };
+  if (internalVisit()) return;
   window.integAnalyticsStarted = true;
   const publicPaths = new Set(['/', '/brand/', '/brand/index.html', '/index.html', '/investment/', '/investment/index.html']);
   const path = publicPaths.has(location.pathname) ? location.pathname : '/not-found';
@@ -38,7 +54,7 @@
   // sanitized page fields as the page_view above. ga_id '' = this site's own ID is the rollup, send once.
   const family = document.createElement('script');
   family.async = true;
-  family.src = '/integ-gtm.js?v=2';
+  family.src = '/integ-gtm.js?v=3';
   family.onload = () => window.integGtm?.start({ ga_id: '', kind: 'portal', ...page });
   document.head.append(family);
 })();
