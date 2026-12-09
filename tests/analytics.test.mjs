@@ -35,3 +35,41 @@ test('previews do not load Google', () => {
   assert.equal(scripts.length, 0);
   assert.equal(commands.length, 0);
 });
+
+test('production loads gtag and the family GTM loader, which gets the sanitized page and never a page_view', () => {
+  const { scripts } = run({ search: '?utm_source=a&foo=bar', referrer: 'https://www.google.com/search?q=x' });
+  assert.deepEqual(scripts.map((s) => s.src), ['https://www.googletagmanager.com/gtag/js?id=G-S3SWEL5RC8', '/integ-gtm.js?v=1']);
+
+  // run the loader itself in a bare window, then let analytics.js' onload start it
+  const gtmSource = readFileSync(new URL('../docs/integ-gtm.js', import.meta.url), 'utf8');
+  const listeners = {};
+  const added = [];
+  const win = {
+    dataLayer: [],
+    location: { hostname: 'integ.life' },
+    document: {
+      readyState: 'complete',
+      visibilityState: 'visible',
+      documentElement: { scrollHeight: 100 },
+      addEventListener: () => {},
+      createElement: () => ({}),
+      head: { append: (s) => added.push(s) },
+    },
+    performance: { getEntriesByType: () => [] },
+    addEventListener: (type, fn) => { listeners[type] = fn; },
+    setInterval: () => 1,
+    clearInterval: () => {},
+    requestIdleCallback: (fn) => fn(),
+  };
+  win.top = win.self = win;
+  vm.runInNewContext(gtmSource, { window: win, URL, PerformanceObserver: undefined });
+  const page = { page_location: 'https://integ.life/?utm_source=a', page_title: 'Integ Life Portal', page_referrer: 'https://www.google.com/' };
+  win.integGtm.start({ ga_id: 'G-S3SWEL5RC8', kind: 'portal', ...page }, win);
+  // the rollup ID as own ID becomes '' so the container sends each event once
+  assert.deepEqual(JSON.parse(JSON.stringify(win.dataLayer[0])), { event: 'integ_init', integ: { v: 1, ga_id: '', kind: 'portal', private: 0, ...page } });
+  assert.equal(win.dataLayer[1].event, 'gtm.js');
+  assert.deepEqual(added.map((s) => s.src), ['https://www.googletagmanager.com/gtm.js?id=GTM-WCW8475B']);
+  assert.ok(!win.dataLayer.some((e) => e.event === 'page_view'));
+  assert.deepEqual(JSON.parse(JSON.stringify(win.integGtm.linkEvent('https://x.com/share?text=secret#frag', 'integ.life', false))), ['outbound_click', { link_domain: 'x.com', link_path: '/share' }]);
+  assert.equal(win.integGtm.errorText('TypeError', 'private text', '', 0, true), 'TypeError');
+});

@@ -34,4 +34,11 @@
   script.async = true;
   script.src = 'https://www.googletagmanager.com/gtag/js?id=G-S3SWEL5RC8';
   document.head.append(script);
+  // The family GTM container and the universal events (integ-gtm.js). It never sends page_view; it gets the same
+  // sanitized page fields as the page_view above. ga_id '' = this site's own ID is the rollup, send once.
+  const family = document.createElement('script');
+  family.async = true;
+  family.src = '/integ-gtm.js?v=1';
+  family.onload = () => window.integGtm?.start({ ga_id: '', kind: 'portal', ...page });
+  document.head.append(family);
 })();
