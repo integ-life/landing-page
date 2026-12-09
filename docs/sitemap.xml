@@ -1,16 +1,172 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://integ.life/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://integ.life/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://integ.life/zh/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://integ.life/es/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://integ.life/fr/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://integ.life/de/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://integ.life/id/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://integ.life/vi/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://integ.life/th/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://integ.life/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://integ.life/ko/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://integ.life/" />
+  </url>
+  <url>
+    <loc>https://integ.life/zh/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://integ.life/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://integ.life/zh/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://integ.life/es/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://integ.life/fr/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://integ.life/de/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://integ.life/id/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://integ.life/vi/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://integ.life/th/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://integ.life/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://integ.life/ko/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://integ.life/" />
+  </url>
+  <url>
+    <loc>https://integ.life/es/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://integ.life/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://integ.life/zh/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://integ.life/es/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://integ.life/fr/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://integ.life/de/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://integ.life/id/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://integ.life/vi/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://integ.life/th/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://integ.life/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://integ.life/ko/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://integ.life/" />
+  </url>
+  <url>
+    <loc>https://integ.life/fr/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://integ.life/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://integ.life/zh/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://integ.life/es/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://integ.life/fr/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://integ.life/de/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://integ.life/id/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://integ.life/vi/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://integ.life/th/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://integ.life/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://integ.life/ko/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://integ.life/" />
+  </url>
+  <url>
+    <loc>https://integ.life/de/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://integ.life/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://integ.life/zh/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://integ.life/es/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://integ.life/fr/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://integ.life/de/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://integ.life/id/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://integ.life/vi/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://integ.life/th/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://integ.life/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://integ.life/ko/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://integ.life/" />
+  </url>
+  <url>
+    <loc>https://integ.life/id/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://integ.life/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://integ.life/zh/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://integ.life/es/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://integ.life/fr/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://integ.life/de/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://integ.life/id/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://integ.life/vi/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://integ.life/th/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://integ.life/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://integ.life/ko/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://integ.life/" />
+  </url>
+  <url>
+    <loc>https://integ.life/vi/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://integ.life/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://integ.life/zh/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://integ.life/es/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://integ.life/fr/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://integ.life/de/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://integ.life/id/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://integ.life/vi/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://integ.life/th/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://integ.life/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://integ.life/ko/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://integ.life/" />
+  </url>
+  <url>
+    <loc>https://integ.life/th/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://integ.life/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://integ.life/zh/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://integ.life/es/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://integ.life/fr/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://integ.life/de/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://integ.life/id/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://integ.life/vi/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://integ.life/th/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://integ.life/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://integ.life/ko/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://integ.life/" />
+  </url>
+  <url>
+    <loc>https://integ.life/ja/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://integ.life/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://integ.life/zh/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://integ.life/es/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://integ.life/fr/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://integ.life/de/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://integ.life/id/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://integ.life/vi/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://integ.life/th/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://integ.life/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://integ.life/ko/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://integ.life/" />
+  </url>
+  <url>
+    <loc>https://integ.life/ko/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://integ.life/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://integ.life/zh/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://integ.life/es/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://integ.life/fr/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://integ.life/de/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://integ.life/id/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://integ.life/vi/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://integ.life/th/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://integ.life/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://integ.life/ko/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://integ.life/" />
+  </url>
+  <url>
+    <loc>https://integ.life/brand/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://integ.life/brand/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://integ.life/zh/brand/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://integ.life/brand/" />
+  </url>
+  <url>
+    <loc>https://integ.life/zh/brand/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://integ.life/brand/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://integ.life/zh/brand/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://integ.life/brand/" />
   </url>
   <url>
     <loc>https://integ.life/sites/</loc>
     <lastmod>2026-12-09</lastmod>
-  </url>
-  <url>
-    <loc>https://integ.life/brand/</loc>
-    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://integ.life/investment/</loc>

@@ -3,7 +3,15 @@
 body { background:var(--il-bg); color:var(--il-text); }
 .il-family-bar { width:100%; max-width:none; margin:0; }
 .il-family-bar .header-actions { gap:12px; }
-.il-family-bar .language-switch select { color:var(--il-text); background:var(--il-surface); border-color:var(--il-border); }
+.il-family-bar .language-menu { color:var(--il-text); font-size:13px; font-weight:inherit; }
+.il-family-bar .language-menu summary { border-radius:var(--il-radius); background:var(--il-surface); border-color:var(--il-border); }
+.il-family-bar .language-menu ul { background:var(--il-surface); border-color:var(--il-border); }
+.il-family-bar .language-menu a { color:var(--il-text); }
+/* In the family bar the menu sits in a 44px icon slot: the summary is the invisible hit area over the globe icon, the list of links opens below it. */
+.il-family-bar .il-icon-slot > .language-menu { overflow:visible; opacity:1; }
+.il-family-bar .il-icon-slot .language-menu summary { position:absolute; inset:0; width:44px; height:44px; min-height:44px; padding:0; border:0; opacity:0; overflow:hidden; }
+.il-family-bar .il-icon-slot .language-menu ul { top:48px; }
+.il-family-bar .il-icon-slot .language-menu a { position:static; width:auto; min-width:0; max-width:none; height:auto; min-height:40px; padding:0 12px; }
 .il-family-bar .il-brand span { letter-spacing:normal; }
 .il-dialog { line-height:1.5; }
 :root[data-integ-theme="dark"] .product-card,:root[data-integ-theme="dark"] .family-card,:root[data-integ-theme="dark"] .brand-card { background:var(--il-surface); color:var(--il-text); border-color:var(--il-border); }

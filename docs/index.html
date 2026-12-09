@@ -24,9 +24,22 @@
     <meta name="twitter:description" content="Eleven focused products for thinking, learning, collaborating and playing." />
     <meta name="twitter:image" content="https://integ.life/assets/brand/og-integ-life.png" />
     <link rel="canonical" href="https://integ.life/" />
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="en" href="https://integ.life/" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://integ.life/zh/" />
+    <link rel="alternate" hreflang="es" href="https://integ.life/es/" />
+    <link rel="alternate" hreflang="fr" href="https://integ.life/fr/" />
+    <link rel="alternate" hreflang="de" href="https://integ.life/de/" />
+    <link rel="alternate" hreflang="id" href="https://integ.life/id/" />
+    <link rel="alternate" hreflang="vi" href="https://integ.life/vi/" />
+    <link rel="alternate" hreflang="th" href="https://integ.life/th/" />
+    <link rel="alternate" hreflang="ja" href="https://integ.life/ja/" />
+    <link rel="alternate" hreflang="ko" href="https://integ.life/ko/" />
+    <link rel="alternate" hreflang="x-default" href="https://integ.life/" />
+    <!-- /hreflang -->
     <link rel="icon" href="/assets/brand/family/integ-life.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/styles.css?v=20261016-beautify1b" />
-    <script src="/site.js?v=20261209-eleven" defer></script>
+    <link rel="stylesheet" href="/styles.css?v=20261209-locales" />
+    <script src="/site.js?v=20261209-locales" defer></script>
     <title>Integ.Life — One identity, many tools</title>
     <script type="application/ld+json">
     {
@@ -74,12 +87,12 @@
     </script>
   <script src="/analytics.js?v=6" defer></script>
   <link rel="stylesheet" href="/vendor/integ-ui-0.6.1/styles.css">
-<link rel="stylesheet" href="/shared-layout.css">
+<link rel="stylesheet" href="/shared-layout.css?v=20261209-locales">
 <link rel="stylesheet" href="/portal.css?v=20261208-more">
-<script type="module" src="/shared-layout.js?v=0.6.1"></script>
+<script type="module" src="/shared-layout.js?v=0.6.1-locales"></script>
 </head>
   <body class="portal">
-    <a class="skip-link" href="#products">Skip to products</a>
+    <a class="skip-link" href="#products" data-copy="skipLink">Skip to products</a>
 
     <header class="site-header">
       <a class="wordmark" href="/" aria-label="Integ.Life home">
@@ -88,21 +101,23 @@
       </a>
       <div class="header-actions">
         <a class="header-link" href="/brand/" data-copy="brandResources">Brand resources</a>
-        <label class="language-switch">
-          <span class="visually-hidden" data-copy="language">Language</span>
-          <select data-language-select aria-label="Language">
-            <option value="zh-CN">简体中文</option>
-            <option value="en">English</option>
-            <option value="es">Español</option>
-            <option value="fr">Français</option>
-            <option value="de">Deutsch</option>
-            <option value="id">Bahasa Indonesia</option>
-            <option value="vi">Tiếng Việt</option>
-            <option value="th">ไทย</option>
-            <option value="ja">日本語</option>
-            <option value="ko">한국어</option>
-          </select>
-        </label>
+        <!-- language-menu -->
+        <details class="language-menu">
+          <summary><span class="visually-hidden">Language: </span>English</summary>
+          <ul aria-label="Language">
+            <li><a href="/" hreflang="en" lang="en" aria-current="page">English</a></li>
+            <li><a href="/zh/" hreflang="zh-Hans" lang="zh-CN">简体中文</a></li>
+            <li><a href="/es/" hreflang="es" lang="es">Español</a></li>
+            <li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li>
+            <li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li>
+            <li><a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+            <li><a href="/vi/" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+            <li><a href="/th/" hreflang="th" lang="th">ไทย</a></li>
+            <li><a href="/ja/" hreflang="ja" lang="ja">日本語</a></li>
+            <li><a href="/ko/" hreflang="ko" lang="ko">한국어</a></li>
+          </ul>
+        </details>
+        <!-- /language-menu -->
         <a class="app-link" href="https://app.integ.life/">
           <span data-copy="openApp">Open the app</span>
           <span aria-hidden="true">↗</span>
@@ -146,7 +161,7 @@
             <h2 id="products-title" data-copy="directoryTitle">Choose your door.</h2>
           </div>
           <p class="section-note" data-copy="directoryNote">
-            Eleven live products. This directory has 10 interface languages; each product has its own language options.
+            Eleven live products. One deliberately small ecosystem. This directory has 10 interface languages; each product has its own language options.
           </p>
         </div>
 
@@ -385,7 +400,7 @@
             </ul>
           </div>
         </div>
-        <p class="more-all" style="margin:1.75rem 0 0;font-weight:600"><a href="/sites/" style="color:inherit;text-underline-offset:.2rem">All Integ.Life sites, with a line on each →</a></p>
+        <p class="more-all" style="margin:1.75rem 0 0;font-weight:600"><a href="/sites/" style="color:inherit;text-underline-offset:.2rem" data-copy="allSitesLink">All Integ.Life sites, with a line on each →</a></p>
       </section>
 
       <section class="identity">
@@ -410,7 +425,7 @@
     <footer>
       <p>© 2026 Integ.Life</p>
       <div class="footer-links">
-        <a href="/sites/">All sites</a>
+        <a href="/sites/" data-copy="footerAllSites">All sites</a>
         <a href="/brand/" data-copy="brandResources">Brand resources</a>
         <p data-copy="footer">Built as a collection, not a cage.</p>
       </div>

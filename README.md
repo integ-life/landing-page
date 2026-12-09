@@ -4,6 +4,20 @@ Static multilingual directory for the Integ.Life product family. Its core page
 follows the workspace locale contract: `zh-CN`, `en`, `es`, `fr`, `de`, `id`,
 `vi`, `th`, `ja`, and `ko`.
 
+## Languages: one URL each
+
+English is the source and stays at the root (`/`, `/brand/`). Every other language is a generated static page
+under its own directory (`/zh/`, `/es/`, `/fr/`, `/de/`, `/id/`, `/vi/`, `/th/`, `/ja/`, `/ko/`; the brand page
+also at `/zh/brand/`). Each version has its own `<html lang>`, title, description, body text, JSON-LD, a
+self-referencing canonical and the full hreflang set (`x-default` = English). The language menu is plain links.
+No script rewrites a page into another language; `site.js` only shows a one-time link to the reader's browser
+language on the English pages.
+
+- Edit the English pages in `docs/` and the copy in `scripts/portal-copy.mjs` / `scripts/brand-copy.mjs`.
+- Run `node scripts/build-locales.mjs` and commit the generated `docs/<lang>/` pages and `docs/sitemap.xml`.
+  `node --test tests/` fails when they are out of date.
+- `/sites/` and `/investment/` exist in one language only.
+
 ## Brand resources
 
 The public brand hub lives at `/brand/`. Canonical, reusable files live under

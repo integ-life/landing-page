@@ -119,23 +119,93 @@ a {
   color: var(--red);
 }
 
-.language-switch {
-  display: flex;
-  align-items: center;
+/* Language menu: plain links, one URL per language (scripts/build-locales.mjs). */
+.language-menu {
+  position: relative;
   color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 800;
 }
 
-.language-switch select {
+.language-menu summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   min-height: 2.75rem;
-  max-width: 9.5rem;
-  padding: 0 1.8rem 0 0.65rem;
+  padding: 0 0.85rem;
   border: 1px solid color-mix(in srgb, var(--ink) 32%, transparent);
   border-radius: 999px;
   background: var(--paper);
-  color: inherit;
+  cursor: pointer;
+  list-style: none;
+  white-space: nowrap;
+}
+
+.language-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.language-menu summary::after {
+  content: "▾";
+  font-size: 0.7rem;
+}
+
+.language-menu ul {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  right: 0;
+  z-index: 30;
+  min-width: 11rem;
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  border: 1px solid color-mix(in srgb, var(--ink) 24%, transparent);
+  border-radius: 0.75rem;
+  background: var(--paper);
+  box-shadow: 0 0.75rem 2rem color-mix(in srgb, var(--ink) 16%, transparent);
+}
+
+.language-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  border-radius: 0.5rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.language-menu a:hover,
+.language-menu a[aria-current="page"] {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+/* One-time hint on the English pages when the browser prefers another available language (site.js). */
+.language-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  background: color-mix(in srgb, var(--ink) 8%, var(--paper));
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.language-hint a {
+  color: var(--ink);
+  text-underline-offset: 0.25rem;
+}
+
+.language-hint button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 0;
+  background: none;
+  color: var(--muted);
   font: inherit;
-  font-size: 0.75rem;
-  font-weight: 800;
+  font-size: 1.1rem;
   cursor: pointer;
 }
 

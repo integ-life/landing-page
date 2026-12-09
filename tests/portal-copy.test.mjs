@@ -4,33 +4,15 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
+import { copy, cardCopy } from '../scripts/portal-copy.mjs';
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const siteSource = readFileSync(path.join(root, 'docs/site.js'), 'utf8');
 const indexHtml = readFileSync(path.join(root, 'docs/index.html'), 'utf8');
 
 const LOCALES = ['en', 'zh-CN', 'es', 'fr', 'de', 'id', 'vi', 'th', 'ja', 'ko'];
 
-function loadCopy() {
-  const cut = siteSource.lastIndexOf('setLanguage(preferred);');
-  assert.ok(cut > 0, 'site.js should call setLanguage(preferred) at the end');
-  const node = { textContent: '', setAttribute() {}, addEventListener() {}, classList: { toggle() {} } };
-  const doc = {
-    documentElement: {},
-    title: '',
-    querySelector: () => null,
-    querySelectorAll: () => [],
-    addEventListener() {},
-  };
-  const store = { getItem: () => null, setItem() {}, removeItem() {} };
-  const fn = new Function(
-    'document', 'navigator', 'localStorage', 'window', 'sessionStorage', 'node',
-    `${siteSource.slice(0, cut)}\nreturn { copy, cardCopy };`,
-  );
-  return fn(doc, { language: 'en' }, store, {}, store, node);
-}
-
-const { copy, cardCopy } = loadCopy();
-const htmlKeys = [...new Set([...indexHtml.matchAll(/data-copy="([^"]+)"/g)].map((m) => m[1]))];
+// "language" labels the language menu, which scripts/build-locales.mjs writes without a data-copy attribute.
+const htmlKeys = [...new Set([...indexHtml.matchAll(/data-copy="([^"]+)"/g)].map((m) => m[1])), 'language'];
 
 test('portal copy has exactly the ten expected locales', () => {
   assert.deepEqual(Object.keys(copy).sort(), [...LOCALES].sort());

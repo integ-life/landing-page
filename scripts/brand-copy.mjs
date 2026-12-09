@@ -12,7 +12,7 @@ const brandCopy = {
     doBody: "Keep clear space around the mark, preserve its proportions, and use the supplied files.", dontTitle: "Avoid",
     dontBody: "Do not stretch, recolor, crop, add effects, or rebuild the feather from screenshots.", typeTitle: "Typography",
     typeBody: "Use Avenir Next or Helvetica Neue for interface text, with Didot or Iowan Old Style for expressive headings.",
-    brandFooter: "Use these files as the public source of truth.",
+    brandFooter: "Use these files as the public source of truth.", skipLink: "Skip to brand assets",
   },
   zh: {
     directory: "产品目录", brandEyebrow: "官方品牌资源", brandTitle: "Integ.Life 品牌资源，统一放在这里。",
@@ -27,19 +27,15 @@ const brandCopy = {
     doBody: "为标识保留足够留白、保持原始比例，并直接使用这里提供的文件。", dontTitle: "避免",
     dontBody: "不要拉伸、改色、裁切、添加特效，也不要从截图重新描摹羽毛图标。", typeTitle: "字体",
     typeBody: "界面文字使用 Avenir Next 或 Helvetica Neue；表达性标题使用 Didot 或 Iowan Old Style。",
-    brandFooter: "这些文件是公开品牌资源的唯一准则。",
+    brandFooter: "这些文件是公开品牌资源的唯一准则。", skipLink: "跳到品牌素材",
   },
 };
 
-function applyBrandLanguage() {
-  const language = document.documentElement.lang.startsWith("zh") ? "zh" : "en";
-  document.querySelectorAll("[data-copy]").forEach((node) => {
-    if (brandCopy[language][node.dataset.copy]) node.textContent = brandCopy[language][node.dataset.copy];
-  });
-}
+// The brand page exists in English (/brand/) and Simplified Chinese (/zh/brand/); build-locales.mjs writes the latter.
+const copy = {en: brandCopy.en, "zh-CN": brandCopy.zh};
+const meta = {
+  en: {title: "Brand resources — Integ.Life", description: "Official Integ.Life logos, colors, typography, and usage guidance."},
+  "zh-CN": {title: "品牌资源 — Integ.Life", description: "Integ.Life 的官方标识、色彩、字体和使用规范：下载当前的横向文字标识、主品牌图标和 CSS 色彩变量。"},
+};
 
-document.querySelectorAll("[data-language]").forEach((button) => {
-  button.addEventListener("click", () => requestAnimationFrame(applyBrandLanguage));
-});
-applyBrandLanguage();
-document.querySelector("[data-language-select]")?.addEventListener("change", applyBrandLanguage);
+export { copy, meta };
