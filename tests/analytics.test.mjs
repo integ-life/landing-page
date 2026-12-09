@@ -77,6 +77,23 @@ test('same-host referrer is empty and unknown paths are hidden', () => {
   assert.equal(view.page_location, 'https://integ.life/not-found');
 });
 
+test('known pages report their real path by rule: optional language directory, then home or a known section', () => {
+  const real = ['/', '/index.html', '/zh/', '/de/', '/ko/index.html', '/sites/', '/brand/', '/zh/brand/', '/investment/', '/investment/index.html'];
+  for (const pathname of real) assert.equal(run({ pathname }).view.page_location, `https://integ.life${pathname}`, pathname);
+  const hidden = ['/zh', '/zh-CN/', '/ZH/', '/zh/secret/', '/sites/x', '/brand/logo.svg', '/zh/de/', '/abc/', '//zh/', '/sites/../x'];
+  for (const pathname of hidden) assert.equal(run({ pathname }).view.page_location, 'https://integ.life/not-found', pathname);
+});
+
+test('the 404 page is /not-found whatever address it was served at', () => {
+  const source404 = readFileSync(new URL('../docs/404.html', import.meta.url), 'utf8');
+  assert.match(source404, /<html lang="en" data-page="not-found">/);
+  const window = {};
+  window.top = window.self = window;
+  const document = { referrer: '', cookie: '', createElement: () => ({}), head: { append() {} }, documentElement: { dataset: { page: 'not-found' } } };
+  vm.runInNewContext(source, { window, document, location: { hostname: 'integ.life', pathname: '/xx/', search: '' }, URL, URLSearchParams });
+  assert.equal(Array.from(window.dataLayer[2])[2].page_location, 'https://integ.life/not-found');
+});
+
 test('previews do not load Google', () => {
   const { scripts, commands } = run({ hostname: 'localhost' });
   assert.equal(scripts.length, 0);
