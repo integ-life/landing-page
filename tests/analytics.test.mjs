@@ -78,9 +78,9 @@ test('same-host referrer is empty and unknown paths are hidden', () => {
 });
 
 test('known pages report their real path by rule: optional language directory, then home or a known section', () => {
-  const real = ['/', '/index.html', '/zh/', '/de/', '/ko/index.html', '/sites/', '/brand/', '/zh/brand/', '/investment/', '/investment/index.html'];
+  const real = ['/', '/index.html', '/zh/', '/de/', '/ko/index.html', '/sites/', '/brand/', '/zh/brand/'];
   for (const pathname of real) assert.equal(run({ pathname }).view.page_location, `https://integ.life${pathname}`, pathname);
-  const hidden = ['/zh', '/zh-CN/', '/ZH/', '/zh/secret/', '/sites/x', '/brand/logo.svg', '/zh/de/', '/abc/', '//zh/', '/sites/../x'];
+  const hidden = ['/zh', '/zh-CN/', '/ZH/', '/zh/secret/', '/sites/x', '/brand/logo.svg', '/zh/de/', '/abc/', '//zh/', '/sites/../x', '/investment/', '/investment/index.html'];
   for (const pathname of hidden) assert.equal(run({ pathname }).view.page_location, 'https://integ.life/not-found', pathname);
 });
 

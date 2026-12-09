@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
-import { copy, cardCopy } from '../scripts/portal-copy.mjs';
+import { copy } from '../scripts/portal-copy.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const indexHtml = readFileSync(path.join(root, 'docs/index.html'), 'utf8');
@@ -35,13 +35,4 @@ test('every data-copy key in index.html exists in en', () => {
 
 test('every en key is used by index.html (no dead keys)', () => {
   for (const key of Object.keys(copy.en)) assert.ok(htmlKeys.includes(key), `unused key in en: ${key}`);
-});
-
-test('non-Chinese investmentDescription ends with the localized Chinese-only suffix', () => {
-  for (const locale of LOCALES.filter((l) => l !== 'zh-CN')) {
-    const suffix = cardCopy[locale][2];
-    assert.ok(suffix.length > 0, `${locale} should have a Chinese-only suffix`);
-    assert.ok(copy[locale].investmentDescription.endsWith(suffix), `${locale} investmentDescription lacks suffix`);
-  }
-  assert.ok(!copy['zh-CN'].investmentDescription.includes('Chinese'));
 });

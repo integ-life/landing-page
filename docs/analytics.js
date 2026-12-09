@@ -22,7 +22,7 @@
   // then the home page or a known section, with or without index.html. A new language or a translated section
   // needs no change here; a new section is one more name in the list. Anything else, and the 404 page whatever
   // its address (<html data-page="not-found">), is reported as /not-found, so no typed-in text reaches GA.
-  const knownPage = /^(?:\/[a-z]{2})?\/(?:(?:brand|investment|sites)\/)?(?:index\.html)?$/;
+  const knownPage = /^(?:\/[a-z]{2})?\/(?:(?:brand|sites)\/)?(?:index\.html)?$/;
   const missing = document.documentElement?.dataset?.page === 'not-found';
   const path = !missing && knownPage.test(location.pathname) ? location.pathname : '/not-found';
   // Traffic source: utm tags in a fixed order, other query parameters dropped.

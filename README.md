@@ -16,7 +16,7 @@ language on the English pages.
 - Edit the English pages in `docs/` and the copy in `scripts/portal-copy.mjs` / `scripts/brand-copy.mjs`.
 - Run `node scripts/build-locales.mjs` and commit the generated `docs/<lang>/` pages and `docs/sitemap.xml`.
   `node --test tests/` fails when they are out of date.
-- `/sites/` and `/investment/` exist in one language only.
+- `/sites/` exists in one language only.
 
 ## Brand resources
 
@@ -49,41 +49,14 @@ to be served from `https://integ.life`. Do not remove or rename it: browsers wit
 the legacy root-scope registration must be able to update that exact URL, clear
 the old Cache Storage entries, and unregister the worker.
 
-## Investment
+## Investment (retired)
 
-`https://integ.life/investment/` is the Chinese options research workspace. It
-shows the saved SPY Wheel scenarios, daily equity, complete assignment cycles,
-cash accounting, methodology, and the limits of model-priced experiments.
-The historical demos at `/investment/#demos` compare two Wheel rules and SPY
-DCA across six independently restarted periods and two equal-funding plans.
-They include monthly playback, contributions separated from profit, daily
-profit decomposition, cash-flow-adjusted drawdowns, and downloadable ledgers.
-All Wheel performance is labeled `MODEL-ONLY`; this is a research snapshot,
-not live market data or an execution service.
-
-The strategy engine and exporter live in the separate `options-lab` repository.
-Update the static data, validate this publication, and then publish `main`:
-
-```bash
-cd ~/projects/options-lab
-.venv/bin/python scripts/export_investment.py \
-  --out ~/projects/integ-life-landing/docs/investment/data
-.venv/bin/python scripts/run_demo_cases.py \
-  --out ~/projects/integ-life-landing/docs/investment/data/demos
-cd ~/projects/integ-life-landing
-node --test tests/investment*.test.mjs
-node scripts/build-investment.mjs
-```
-
-Edit Investment page structure in `investment/src/index.html` and disclaimer wording in
-`investment/src/content.ts`, then run `node scripts/build-investment.mjs`. The build
-regenerates the published HTML and asset hashes before validating the research data.
-
-The exporter publishes an explicit research-data subset. Vendor raw option
-files, credentials, local paths and account data are not part of the site.
-`investment/release.json` records exact public asset hashes for deployment
-verification. This uses the existing GitHub Pages publication and domain;
-no additional service, authentication client, or DNS record is required.
+The `/investment/` options research page (SPY Wheel backtests) was retired on 2026-12-09. Its content moved to
+the Visual essay at https://visual.integ.life/investment/derivatives/what-the-wheel-earns/.
+`docs/investment/index.html` is only a redirect to it (meta refresh plus `location.replace`, a canonical to the
+essay and `noindex`), because GitHub Pages cannot send a 301. The old page, its data, `investment/src/`,
+`scripts/build-investment.mjs` and the investment tests remain in git history; the last commit that had them is
+`8070167`.
 
 ## Page analytics
 
