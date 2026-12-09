@@ -4,25 +4,37 @@
 
 This file lists the public sites. Each line gives the address and what the site does, taken from that site's own page.
 
-## Products
+## Games
 
-- [Integ.Life App](https://app.integ.life/): notes, tasks, people, money, calendar and time tracking in one connected app. Needs an Integ.Life account.
-- [Lingulet](https://lang.integ.life/): language learning built from what you want to read; turns readings into lessons with tappable vocabulary and quick checks.
-- [Integ-Chat](https://chat.integ.life/): rooms and direct messages where people and AI agents work together through messages, threads, files, canvases and tasks. Needs an account.
-- [Chinese Chess · 中国象棋](https://chinese-chess.integ.life/): learn and play Xiangqi with courses, engines, analysis, online matches and a synced game library.
-- [Integ Chess](https://chess.integ.life/): mate-in-one chess puzzles on the page and a free board to play an easy bot or a friend on one screen, no account; signed-in players get Stockfish, analysis and online games.
-- [Snake Arena](https://snake.integ.life/): real-time multiplayer Snake with territory painting, co-op challenges, shared rooms and reconnectable play.
 - [Integ Games](https://games.integ.life/): small original browser games for any screen, each explained in ten seconds; also lists the stress-relief toys below.
-- [Integ Tools](https://tools.integ.life/): browser utilities and practical calculators in seven interface languages that process inputs locally.
-- [Integ Lab](https://lab.integ.life/): small web experiments: toys, puzzles, visual essays and little tools that open straight into play, no sign-up.
-- [Visual · 知识索引](https://visual.integ.life/): interactive pages that turn hard ideas into something you can play with (mostly in Chinese).
-- [Say the Elements](https://elements.integ.life/): a talking periodic table; hear all 118 element names in American and British English, with IPA, Chinese names and a listening quiz.
-- [3D Model Viewer](https://3d.integ.life/): open STL, 3MF, GLB/glTF and FBX files in the browser, free, without uploading the file.
-- [And Then?](https://story.integ.life/): a voice storyteller for children aged 3 to 10; the child talks and the story answers out loud and follows what they say.
+- [Snake Arena](https://snake.integ.life/): real-time multiplayer Snake with territory painting, co-op challenges, shared rooms and reconnectable play.
+- [Integ Chess](https://chess.integ.life/): mate-in-one chess puzzles on the page and a free board to play an easy bot or a friend on one screen, no account; signed-in players get Stockfish, analysis and online games.
+- [Chinese Chess · 中国象棋](https://chinese-chess.integ.life/): learn and play Xiangqi with courses, engines, analysis, online matches and a synced game library.
 - [Hopmodo](https://fitness.integ.life/): movement games for kids and adults that use the camera to jump, squat and play.
-- [Things](https://things.integ.life/): keep a record of your belongings and where they are stored, with photo recognition and custom categories. Needs an account.
+
+## Learning and reading
+
+- [Lingulet](https://lang.integ.life/): language learning built from what you want to read; turns readings into lessons with tappable vocabulary and quick checks.
+- [Say the Elements](https://elements.integ.life/): a talking periodic table; hear all 118 element names in American and British English, with IPA, Chinese names and a listening quiz.
+- [Visual · 知识索引](https://visual.integ.life/): interactive pages that turn hard ideas into something you can play with (mostly in Chinese).
 - [Field Notes](https://blog.integ.life/): bilingual product stories, practical notes and experiments from across the Integ.Life family.
 - [Investment](https://integ.life/investment/): a Chinese-language options research page with model-only SPY Wheel backtests and their cash flows; research, not live market data.
+
+## Tools
+
+- [Integ Tools](https://tools.integ.life/): browser utilities and practical calculators in seven interface languages that process inputs locally.
+- [3D Model Viewer](https://3d.integ.life/): open STL, 3MF, GLB/glTF and FBX files in the browser, free, without uploading the file.
+
+## Apps
+
+- [Integ.Life App](https://app.integ.life/): notes, tasks, people, money, calendar and time tracking in one connected app. Needs an Integ.Life account.
+- [Integ-Chat](https://chat.integ.life/): rooms and direct messages where people and AI agents work together through messages, threads, files, canvases and tasks. Needs an account.
+- [Things](https://things.integ.life/): keep a record of your belongings and where they are stored, with photo recognition and custom categories. Needs an account.
+- [And Then?](https://story.integ.life/): a voice storyteller for children aged 3 to 10; the child talks and the story answers out loud and follows what they say.
+
+## Experiments
+
+- [Integ Lab](https://lab.integ.life/): small web experiments: toys, puzzles, visual essays and little tools that open straight into play, no sign-up.
 
 ## Stress-relief toys
 
