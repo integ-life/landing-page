@@ -38,7 +38,7 @@ test('previews do not load Google', () => {
 
 test('production loads gtag and the family GTM loader, which gets the sanitized page and never a page_view', () => {
   const { scripts } = run({ search: '?utm_source=a&foo=bar', referrer: 'https://www.google.com/search?q=x' });
-  assert.deepEqual(scripts.map((s) => s.src), ['https://www.googletagmanager.com/gtag/js?id=G-S3SWEL5RC8', '/integ-gtm.js?v=1']);
+  assert.deepEqual(scripts.map((s) => s.src), ['https://www.googletagmanager.com/gtag/js?id=G-S3SWEL5RC8', '/integ-gtm.js?v=2']);
 
   // run the loader itself in a bare window, then let analytics.js' onload start it
   const gtmSource = readFileSync(new URL('../docs/integ-gtm.js', import.meta.url), 'utf8');
@@ -71,5 +71,6 @@ test('production loads gtag and the family GTM loader, which gets the sanitized 
   assert.deepEqual(added.map((s) => s.src), ['https://www.googletagmanager.com/gtm.js?id=GTM-WCW8475B']);
   assert.ok(!win.dataLayer.some((e) => e.event === 'page_view'));
   assert.deepEqual(JSON.parse(JSON.stringify(win.integGtm.linkEvent('https://x.com/share?text=secret#frag', 'integ.life', false))), ['outbound_click', { link_domain: 'x.com', link_path: '/share' }]);
-  assert.equal(win.integGtm.errorText('TypeError', 'private text', '', 0, true), 'TypeError');
+  assert.equal(win.integGtm.errorText('TypeError', 'https://integ.life/site.js?v=SECRET', 3, 9, false), 'TypeError @site.js:3:9');
+  assert.equal(win.integGtm.errorText('TypeError', 'https://notes.integ.life/a.js', 3, 9, true), 'TypeError');
 });

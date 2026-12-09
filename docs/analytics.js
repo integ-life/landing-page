@@ -38,7 +38,7 @@
   // sanitized page fields as the page_view above. ga_id '' = this site's own ID is the rollup, send once.
   const family = document.createElement('script');
   family.async = true;
-  family.src = '/integ-gtm.js?v=1';
+  family.src = '/integ-gtm.js?v=2';
   family.onload = () => window.integGtm?.start({ ga_id: '', kind: 'portal', ...page });
   document.head.append(family);
 })();
