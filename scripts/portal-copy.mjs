@@ -82,16 +82,16 @@ const copy = {
 
 // Directory note: product count first, then the locale scope sentence below.
 const directoryNoteCopy = {
-  en: "Eleven live products. One deliberately small ecosystem.",
-  "zh-CN": "十一个在线产品，一套刻意保持小而清晰的生态。",
-  es: "Once productos activos. Un ecosistema deliberadamente pequeño.",
-  fr: "Onze produits en ligne. Un écosystème volontairement petit.",
-  de: "Elf aktive Produkte. Ein bewusst kleines Ökosystem.",
-  id: "Sebelas produk aktif. Ekosistem yang sengaja dibuat kecil.",
-  vi: "Mười một sản phẩm đang hoạt động. Một hệ sinh thái nhỏ có chủ đích.",
-  th: "ผลิตภัณฑ์ 11 รายการที่พร้อมใช้งาน ในระบบนิเวศขนาดเล็กอย่างตั้งใจ",
-  ja: "11の公開プロダクト。意図的に小さく保つエコシステム。",
-  ko: "운영 중인 제품 11개. 의도적으로 작게 유지한 생태계.",
+  en: "Ten live products. One deliberately small ecosystem.",
+  "zh-CN": "十个在线产品，一套刻意保持小而清晰的生态。",
+  es: "Diez productos activos. Un ecosistema deliberadamente pequeño.",
+  fr: "Dix produits en ligne. Un écosystème volontairement petit.",
+  de: "Zehn aktive Produkte. Ein bewusst kleines Ökosystem.",
+  id: "Sepuluh produk aktif. Ekosistem yang sengaja dibuat kecil.",
+  vi: "Mười sản phẩm đang hoạt động. Một hệ sinh thái nhỏ có chủ đích.",
+  th: "ผลิตภัณฑ์ 10 รายการที่พร้อมใช้งาน ในระบบนิเวศขนาดเล็กอย่างตั้งใจ",
+  ja: "10の公開プロダクト。意図的に小さく保つエコシステム。",
+  ko: "운영 중인 제품 10개. 의도적으로 작게 유지한 생태계.",
 };
 for (const [locale, directoryNote] of Object.entries(directoryNoteCopy)) {
   Object.assign(copy[locale], {directoryNote});
@@ -182,22 +182,6 @@ for (const [locale, [open, badgeAccount]] of Object.entries(cardCopy)) {
   Object.assign(copy[locale], {open, badgeAccount});
 }
 
-// Things description, copied from the pinned 0.6.3 registry for the portal's ten locales.
-const thingsCopy = {
-  en: "Catalog belongings and find where they are stored.",
-  "zh-CN": "记录物品，查找它们的存放位置。",
-  es: "Organiza tus objetos y encuentra dónde están.",
-  fr: "Répertoriez vos objets et retrouvez leur emplacement.",
-  de: "Erfasse Gegenstände und finde ihren Aufbewahrungsort.",
-  id: "Catat barang dan temukan lokasi penyimpanannya.",
-  vi: "Ghi lại đồ đạc và tìm nơi cất giữ.",
-  th: "บันทึกสิ่งของและค้นหาที่จัดเก็บ",
-  ja: "持ち物を記録し、保管場所を見つける。",
-  ko: "물건을 기록하고 보관 위치를 찾으세요.",
-};
-for (const [locale, thingsDescription] of Object.entries(thingsCopy)) {
-  Object.assign(copy[locale], {thingsDescription});
-}
 
 // Visual (visual.integ.life, 知识索引): its own card in the directory. Title, then description.
 const visualCopy = {
@@ -267,16 +251,16 @@ for (const locale of Object.keys(copy)) {
 
 // Page <title> and description (meta, Open Graph, Twitter, JSON-LD), and the two links that used to be English only.
 const metaCopy = {
-  en: ["Integ.Life — One identity, many tools", "Eleven focused products for thinking, learning, collaborating and playing. One identity connects the Integ.Life apps.", "All Integ.Life sites, with a line on each →", "All sites"],
-  "zh-CN": ["Integ.Life：一个身份，多种工具", "十一个专注的产品，用来思考、学习、协作和玩耍；需要账号的应用共用一个 Integ.Life 身份。游戏、小玩具和工具打开浏览器就能用。", "全部 Integ.Life 站点，每个附一句说明 →", "全部站点"],
-  es: ["Integ.Life — Una identidad, muchas herramientas", "Once productos enfocados para pensar, aprender, colaborar y jugar. Una sola identidad conecta las apps de Integ.Life.", "Todos los sitios de Integ.Life, con una línea sobre cada uno →", "Todos los sitios"],
-  fr: ["Integ.Life — Une identité, plusieurs outils", "Onze produits ciblés pour réfléchir, apprendre, collaborer et jouer. Une seule identité relie les apps Integ.Life.", "Tous les sites Integ.Life, avec une ligne sur chacun →", "Tous les sites"],
-  de: ["Integ.Life — Eine Identität, viele Werkzeuge", "Elf fokussierte Produkte zum Denken, Lernen, Zusammenarbeiten und Spielen. Eine Identität verbindet die Integ.Life-Apps.", "Alle Integ.Life-Seiten, mit je einer Zeile Beschreibung →", "Alle Seiten"],
-  id: ["Integ.Life — Satu identitas, banyak alat", "Sebelas produk yang fokus untuk berpikir, belajar, berkolaborasi, dan bermain. Satu identitas menghubungkan aplikasi Integ.Life.", "Semua situs Integ.Life, dengan satu baris tentang masing-masing →", "Semua situs"],
-  vi: ["Integ.Life — Một danh tính, nhiều công cụ", "Mười một sản phẩm tập trung để suy nghĩ, học tập, cộng tác và giải trí. Một danh tính kết nối các ứng dụng Integ.Life.", "Tất cả trang của Integ.Life, mỗi trang một dòng mô tả →", "Tất cả trang"],
-  th: ["Integ.Life — ตัวตนเดียว หลายเครื่องมือ", "ผลิตภัณฑ์เฉพาะทาง 11 รายการสำหรับการคิด การเรียนรู้ การทำงานร่วมกัน และการเล่น ตัวตนเดียวเชื่อมแอปของ Integ.Life เข้าด้วยกัน", "เว็บไซต์ทั้งหมดของ Integ.Life พร้อมคำอธิบายสั้น ๆ →", "เว็บไซต์ทั้งหมด"],
-  ja: ["Integ.Life — ひとつのID、たくさんのツール", "考える・学ぶ・協働する・遊ぶための、目的を絞った11のプロダクト。ひとつのIDが Integ.Life のアプリをつなぎます。ゲームやツールはブラウザですぐ使えます。", "Integ.Life の全サイト（各サイトに一行の説明つき）→", "全サイト"],
-  ko: ["Integ.Life — 하나의 계정, 여러 도구", "생각하고, 배우고, 협업하고, 놀기 위한 열한 가지 집중형 제품. 하나의 계정이 Integ.Life 앱들을 연결합니다. 게임과 도구는 브라우저에서 바로 열립니다.", "Integ.Life의 모든 사이트와 한 줄 설명 →", "모든 사이트"],
+  en: ["Integ.Life — One identity, many tools", "Ten focused products for thinking, learning, collaborating and playing. One identity connects the Integ.Life apps.", "All Integ.Life sites, with a line on each →", "All sites"],
+  "zh-CN": ["Integ.Life：一个身份，多种工具", "十个专注的产品，用来思考、学习、协作和玩耍；需要账号的应用共用一个 Integ.Life 身份。游戏、小玩具和工具打开浏览器就能用。", "全部 Integ.Life 站点，每个附一句说明 →", "全部站点"],
+  es: ["Integ.Life — Una identidad, muchas herramientas", "Diez productos enfocados para pensar, aprender, colaborar y jugar. Una sola identidad conecta las apps de Integ.Life.", "Todos los sitios de Integ.Life, con una línea sobre cada uno →", "Todos los sitios"],
+  fr: ["Integ.Life — Une identité, plusieurs outils", "Dix produits ciblés pour réfléchir, apprendre, collaborer et jouer. Une seule identité relie les apps Integ.Life.", "Tous les sites Integ.Life, avec une ligne sur chacun →", "Tous les sites"],
+  de: ["Integ.Life — Eine Identität, viele Werkzeuge", "Zehn fokussierte Produkte zum Denken, Lernen, Zusammenarbeiten und Spielen. Eine Identität verbindet die Integ.Life-Apps.", "Alle Integ.Life-Seiten, mit je einer Zeile Beschreibung →", "Alle Seiten"],
+  id: ["Integ.Life — Satu identitas, banyak alat", "Sepuluh produk yang fokus untuk berpikir, belajar, berkolaborasi, dan bermain. Satu identitas menghubungkan aplikasi Integ.Life.", "Semua situs Integ.Life, dengan satu baris tentang masing-masing →", "Semua situs"],
+  vi: ["Integ.Life — Một danh tính, nhiều công cụ", "Mười sản phẩm tập trung để suy nghĩ, học tập, cộng tác và giải trí. Một danh tính kết nối các ứng dụng Integ.Life.", "Tất cả trang của Integ.Life, mỗi trang một dòng mô tả →", "Tất cả trang"],
+  th: ["Integ.Life — ตัวตนเดียว หลายเครื่องมือ", "ผลิตภัณฑ์เฉพาะทาง 10 รายการสำหรับการคิด การเรียนรู้ การทำงานร่วมกัน และการเล่น ตัวตนเดียวเชื่อมแอปของ Integ.Life เข้าด้วยกัน", "เว็บไซต์ทั้งหมดของ Integ.Life พร้อมคำอธิบายสั้น ๆ →", "เว็บไซต์ทั้งหมด"],
+  ja: ["Integ.Life — ひとつのID、たくさんのツール", "考える・学ぶ・協働する・遊ぶための、目的を絞った10のプロダクト。ひとつのIDが Integ.Life のアプリをつなぎます。ゲームやツールはブラウザですぐ使えます。", "Integ.Life の全サイト（各サイトに一行の説明つき）→", "全サイト"],
+  ko: ["Integ.Life — 하나의 계정, 여러 도구", "생각하고, 배우고, 협업하고, 놀기 위한 열 가지 집중형 제품. 하나의 계정이 Integ.Life 앱들을 연결합니다. 게임과 도구는 브라우저에서 바로 열립니다.", "Integ.Life의 모든 사이트와 한 줄 설명 →", "모든 사이트"],
 };
 for (const [locale, [metaTitle, metaDescription, allSitesLink, footerAllSites]] of Object.entries(metaCopy)) {
   Object.assign(copy[locale], {allSitesLink, footerAllSites});
