@@ -9,7 +9,10 @@ follows the workspace locale contract: `zh-CN`, `en`, `es`, `fr`, `de`, `id`,
 English is the source and stays at the root (`/`, `/brand/`). Every other language is a generated static page
 under its own directory (`/zh/`, `/es/`, `/fr/`, `/de/`, `/id/`, `/vi/`, `/th/`, `/ja/`, `/ko/`; the brand page
 also at `/zh/brand/`). Each version has its own `<html lang>`, title, description, body text, JSON-LD, a
-self-referencing canonical and the full hreflang set (`x-default` = English). The language menu is plain links.
+self-referencing canonical and the full hreflang set (`x-default` = English). The language menu is plain links;
+with JS, `shared-layout.js` turns them into the family bar's language select (@integ-life/ui 0.8.0 shell), which
+navigates to the same URLs. The bar holds only the switcher, language and appearance: "Brand resources" and
+"Product directory" live in each page's footer and the app link in the hero and first product card.
 No script rewrites a page into another language; `site.js` only shows a one-time link to the reader's browser
 language on the English pages.
 
