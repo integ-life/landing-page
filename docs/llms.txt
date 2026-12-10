@@ -26,7 +26,6 @@ This file lists the public sites. Each line gives the address and what the site 
 
 ## Apps
 
-- [Integ.Life App](https://app.integ.life/): notes, tasks, people, money, calendar and time tracking in one connected app. Needs an Integ.Life account.
 - [Integ-Chat](https://chat.integ.life/): rooms and direct messages where people and AI agents work together through messages, threads, files, canvases and tasks. Needs an account.
 - [And Then?](https://story.integ.life/): a voice storyteller for children aged 3 to 10; the child talks and the story answers out loud and follows what they say.
 

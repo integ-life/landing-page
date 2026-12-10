@@ -44,8 +44,7 @@ python3 -m http.server 8080 --directory docs
 ## Deployment
 
 GitHub Pages publishes `docs/` from the `main` branch to `https://integ.life`.
-The unified Integ.Life app is published at `https://app.integ.life`, with Notes, Todo, People, Money, Calendar and time tracking. The previous focused domains remain recovery clients for existing local data and installed PWAs.
-Its source lives in `integ-life/life-on-golang` (`frontend/`) and is published to the `integ-life/life` gh-pages branch; the app calls the production backend directly at `https://api.integ.life`.
+The unified Integ.Life app (`https://app.integ.life`) was retired and hidden on 2026-12-10: it serves a static retired page and is no longer linked from these pages. Its source lives in `integ-life/life-on-golang` (`frontend/`); the last build is in the history of the `integ-life/life` gh-pages branch.
 
 `docs/service-worker.js` is a permanent retirement worker for the PWA that used
 to be served from `https://integ.life`. Do not remove or rename it: browsers with
