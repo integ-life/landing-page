@@ -1,7 +1,7 @@
 import { shellLabels, productGroups, products, withNotifyItem } from './labels.js';
 import { logos } from './logos.js';
 import { iconMarkup, controlTitle, initialOf } from './icons.js';
-export const uiVersion = '0.8.7';
+export const uiVersion = '0.8.8';
 const key = 'integ-ui.appearance';
 const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const PHONE_ACTIONS = 2;

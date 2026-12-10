@@ -2,7 +2,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { shellLabels, productGroups, withNotifyItem } from './labels.js';
 import { logos } from './logos.js';
 import { iconMarkup, controlTitle, initialOf } from './icons.js';
-export const uiVersion = '0.8.7';
+export const uiVersion = '0.8.8';
 const themeKey = 'integ-ui.appearance';
 function readTheme() { try { const value=localStorage.getItem(themeKey); return ['light','dark','system'].includes(value) ? value : 'system'; } catch { return 'system'; } }
 function useAppearance(enabled = true) {

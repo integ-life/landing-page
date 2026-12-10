@@ -7,5 +7,5 @@ exclude:
   - vendor/integ-ui-0.8.2/README.md
   - vendor/integ-ui-0.8.4/README.md
   - vendor/integ-ui-0.8.5/README.md
-  - vendor/integ-ui-0.8.7/README.md
+  - vendor/integ-ui-0.8.8/README.md
   - "vendor/*/README.md"
