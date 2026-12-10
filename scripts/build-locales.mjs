@@ -34,7 +34,7 @@ export const LOCALES = [
   { code: "ko", dir: "ko", hreflang: "ko", name: "한국어" },
 ];
 
-const VISUAL_ROOT = "https://visual.integ.life/", VISUAL_EN = "https://visual.integ.life/en/";
+const VISUAL_ROOT = "https://knowledge.integ.life/", VISUAL_EN = "https://knowledge.integ.life/en/";
 const VISUAL_ROOT_LOCALES = ["zh-CN"];
 
 // path = URL path below the locale directory. lastmod is bumped by hand when the page changes.

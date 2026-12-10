@@ -16,7 +16,7 @@ This file lists the public sites. Each line gives the address and what the site 
 
 - [Lingulet](https://lang.integ.life/): language learning built from what you want to read; turns readings into lessons with tappable vocabulary and quick checks.
 - [Say the Elements](https://elements.integ.life/): a talking periodic table; hear all 118 element names in American and British English, with IPA, Chinese names and a listening quiz.
-- [Visual · 知识索引](https://visual.integ.life/en/): interactive pages that turn hard ideas into something you can play with, in English (this link) and Chinese (https://visual.integ.life/).
+- [Visual · 知识索引](https://knowledge.integ.life/en/): interactive pages that turn hard ideas into something you can play with, in English (this link) and Chinese (https://knowledge.integ.life/).
 - [Field Notes](https://blog.integ.life/): bilingual product stories, practical notes and experiments from across the Integ.Life family.
 
 ## Tools

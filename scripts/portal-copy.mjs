@@ -183,7 +183,7 @@ for (const [locale, [open, badgeAccount]] of Object.entries(cardCopy)) {
 }
 
 
-// Visual (visual.integ.life, 知识索引): its own card in the directory. Title, then description.
+// Visual (knowledge.integ.life, 知识索引): its own card in the directory. Title, then description.
 const visualCopy = {
   en: ["Visual", "Hard ideas turned into pages you can play with: interactive explainers on maths, computing, economics, biology, chemistry and more, in Chinese and English."],
   "zh-CN": ["知识索引", "把难懂的知识点做成可以上手玩的交互页：数学、计算机、经济、生物、化学等主题，中英双语。"],

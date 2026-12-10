@@ -80,7 +80,7 @@ test('sitemap lists every language version with xhtml:link alternates', () => {
 });
 
 test('the home pages link the core products and send the toys to games.integ.life/#toys (2026-12-10)', () => {
-  const core = ['app', 'chat', 'story', 'lang', 'tools', 'games', 'visual', 'lab', 'blog', 'fitness', 'snake', 'chess', 'chinese-chess', 'elements', '3d'];
+  const core = ['app', 'chat', 'story', 'lang', 'tools', 'games', 'knowledge', 'lab', 'blog', 'fitness', 'snake', 'chess', 'chinese-chess', 'elements', '3d'];
   for (const code of PAGES[0].locales) {
     const html = read(urlPath(PAGES[0], code));
     const hosts = new Set([...html.matchAll(/href="https:\/\/([a-z0-9-]+)\.integ\.life\//g)].map((m) => m[1]));
