@@ -1,0 +1,7 @@
+# GitHub Pages (Jekyll) settings for docs/. Jekyll only renders build-version.json here; every page is plain HTML.
+# Vendored @integ-life/ui READMEs from 0.8.0 on contain JSX `{{ ... }}` examples that Liquid cannot parse
+# (the 0.8.0 Pages build failed on them), so they are not processed or published.
+exclude:
+  - vendor/integ-ui-0.8.0/README.md
+  - vendor/integ-ui-0.8.1/README.md
+  - "vendor/*/README.md"
