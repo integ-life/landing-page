@@ -1,9 +1,11 @@
-import './vendor/integ-ui-0.6.4/static.js';
+import './vendor/integ-ui-0.6.5/static.js';
 const header = document.querySelector('header.site-header, header.masthead');
 if (header) {
   const bar = document.createElement('integ-family-bar');
   bar.setAttribute('product','home');
   bar.setAttribute('locale',document.documentElement.lang || 'en');
+  // The wordmark goes to this page's home (/zh/ on Chinese pages, / in English): take it from the page's own wordmark.
+  bar.setAttribute('home-href',header.querySelector('a.wordmark')?.getAttribute('href') || '/');
   const actions = header.querySelector('.header-actions') || document.createElement('div');
   if (!actions.parentElement) { const back = header.querySelector('.back-link'); if (back) actions.append(back); }
   actions.setAttribute('data-il-actions','');
