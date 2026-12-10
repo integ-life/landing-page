@@ -127,6 +127,17 @@ for (const [locale, [moreEyebrow, moreTitle, moreSitesLabel]] of Object.entries(
   Object.assign(copy[locale], {moreEyebrow, moreTitle, moreSitesLabel});
 }
 
+// story.integ.life in the family catalog (@integ-life/ui 0.8.7, Yangyu 2026-12-10: Tools & life, "有声绘本"):
+// the same per-locale names as the switcher entry.
+const storyName = {
+  en: "Audio Picture Books", "zh-CN": "有声绘本", es: "Libros ilustrados narrados", fr: "Albums illustrés audio",
+  de: "Hörbilderbücher", id: "Buku bergambar audio", vi: "Truyện tranh có tiếng", th: "หนังสือภาพมีเสียง",
+  ja: "音声絵本", ko: "오디오 그림책",
+};
+for (const [locale, name] of Object.entries(storyName)) {
+  copy[locale].storyName = name;
+}
+
 // First-screen shortcuts under the hero: label, then Games, Lab, Tools.
 const startCopy = {
   en: ["Start here", "Games", "Lab", "Tools"],

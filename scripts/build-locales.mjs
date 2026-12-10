@@ -44,7 +44,7 @@ export const PAGES = [
 ];
 // Single-language pages: listed in the sitemap, no alternates.
 const SINGLE = [
-  { path: "sites/", lastmod: "2026-12-09" },
+  { path: "sites/", lastmod: "2026-12-10" },
 ];
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

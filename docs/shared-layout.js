@@ -1,4 +1,4 @@
-import './vendor/integ-ui-0.8.5/static.js';
+import './vendor/integ-ui-0.8.7/static.js';
 // One family shell (@integ-life/ui 0.8.0): [logo ▾ | wordmark] … [language] [appearance].
 // The page's own header stays the no-JS fallback; with JS it is replaced by the shared bar. Its text links
 // do not move into the bar: "Brand resources" / "Product directory" are in every page's footer, "Open the app"
