@@ -183,18 +183,18 @@ for (const [locale, [open, badgeAccount]] of Object.entries(cardCopy)) {
 }
 
 
-// Visual (knowledge.integ.life, 知识索引): its own card in the directory. Title, then description.
+// Knowledge Graph (knowledge.integ.life, 知识图谱; called Visual / 知识索引 until 2026-12-10): its own card in the directory. Title, then description.
 const visualCopy = {
-  en: ["Visual", "Hard ideas turned into pages you can play with: interactive explainers on maths, computing, economics, biology, chemistry and more, in Chinese and English."],
-  "zh-CN": ["知识索引", "把难懂的知识点做成可以上手玩的交互页：数学、计算机、经济、生物、化学等主题，中英双语。"],
-  es: ["Visual", "Ideas difíciles convertidas en páginas con las que jugar: explicaciones interactivas de matemáticas, informática, economía, biología, química y más, en chino e inglés."],
-  fr: ["Visual", "Des idées difficiles transformées en pages à manipuler : explications interactives de maths, d’informatique, d’économie, de biologie, de chimie et plus, en chinois et en anglais."],
-  de: ["Visual", "Schwierige Ideen als Seiten zum Ausprobieren: interaktive Erklärungen zu Mathematik, Informatik, Wirtschaft, Biologie, Chemie und mehr, auf Chinesisch und Englisch."],
-  id: ["Visual", "Konsep sulit diubah menjadi halaman yang bisa dimainkan: penjelasan interaktif tentang matematika, komputer, ekonomi, biologi, kimia, dan lainnya, dalam bahasa Mandarin dan Inggris."],
-  vi: ["Visual", "Biến những kiến thức khó thành trang tương tác có thể chơi được: toán, tin học, kinh tế, sinh học, hóa học và hơn thế nữa, bằng tiếng Trung và tiếng Anh."],
-  th: ["Visual", "เปลี่ยนเรื่องยากให้เป็นหน้าที่ลองเล่นได้ คำอธิบายแบบอินเทอร์แอกทีฟเรื่องคณิตศาสตร์ คอมพิวเตอร์ เศรษฐศาสตร์ ชีววิทยา เคมี และอื่น ๆ เป็นภาษาจีนและอังกฤษ"],
-  ja: ["Visual", "難しい知識を、触って試せるページに。数学・コンピュータ・経済・生物・化学などのインタラクティブな解説を中国語と英語で。"],
-  ko: ["Visual", "어려운 개념을 직접 만져 보는 페이지로: 수학, 컴퓨터, 경제, 생물, 화학 등의 인터랙티브 해설을 중국어와 영어로."],
+  en: ["Knowledge Graph", "Hard ideas turned into pages you can play with: interactive explainers on maths, computing, economics, biology, chemistry and more, in Chinese and English."],
+  "zh-CN": ["知识图谱", "把难懂的知识点做成可以上手玩的交互页：数学、计算机、经济、生物、化学等主题，中英双语。"],
+  es: ["Knowledge Graph", "Ideas difíciles convertidas en páginas con las que jugar: explicaciones interactivas de matemáticas, informática, economía, biología, química y más, en chino e inglés."],
+  fr: ["Knowledge Graph", "Des idées difficiles transformées en pages à manipuler : explications interactives de maths, d’informatique, d’économie, de biologie, de chimie et plus, en chinois et en anglais."],
+  de: ["Knowledge Graph", "Schwierige Ideen als Seiten zum Ausprobieren: interaktive Erklärungen zu Mathematik, Informatik, Wirtschaft, Biologie, Chemie und mehr, auf Chinesisch und Englisch."],
+  id: ["Knowledge Graph", "Konsep sulit diubah menjadi halaman yang bisa dimainkan: penjelasan interaktif tentang matematika, komputer, ekonomi, biologi, kimia, dan lainnya, dalam bahasa Mandarin dan Inggris."],
+  vi: ["Knowledge Graph", "Biến những kiến thức khó thành trang tương tác có thể chơi được: toán, tin học, kinh tế, sinh học, hóa học và hơn thế nữa, bằng tiếng Trung và tiếng Anh."],
+  th: ["Knowledge Graph", "เปลี่ยนเรื่องยากให้เป็นหน้าที่ลองเล่นได้ คำอธิบายแบบอินเทอร์แอกทีฟเรื่องคณิตศาสตร์ คอมพิวเตอร์ เศรษฐศาสตร์ ชีววิทยา เคมี และอื่น ๆ เป็นภาษาจีนและอังกฤษ"],
+  ja: ["Knowledge Graph", "難しい知識を、触って試せるページに。数学・コンピュータ・経済・生物・化学などのインタラクティブな解説を中国語と英語で。"],
+  ko: ["Knowledge Graph", "어려운 개념을 직접 만져 보는 페이지로: 수학, 컴퓨터, 경제, 생물, 화학 등의 인터랙티브 해설을 중국어와 영어로."],
 };
 for (const [locale, [visualTitle, visualDescription]] of Object.entries(visualCopy)) {
   Object.assign(copy[locale], {visualTitle, visualDescription});

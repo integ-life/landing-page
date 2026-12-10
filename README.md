@@ -52,7 +52,7 @@ the old Cache Storage entries, and unregister the worker.
 ## Investment (retired)
 
 The `/investment/` options research page (SPY Wheel backtests) was retired on 2026-12-09. Its content moved to
-the Visual essay at https://knowledge.integ.life/investment/derivatives/what-the-wheel-earns/.
+the Knowledge Graph essay at https://knowledge.integ.life/investment/derivatives/what-the-wheel-earns/.
 `docs/investment/index.html` is only a redirect to it (meta refresh plus `location.replace`, a canonical to the
 essay and `noindex`), because GitHub Pages cannot send a 301. The old page, its data, `investment/src/`,
 `scripts/build-investment.mjs` and the investment tests remain in git history; the last commit that had them is
