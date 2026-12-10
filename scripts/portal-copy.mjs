@@ -182,7 +182,7 @@ for (const [locale, [open, badgeAccount]] of Object.entries(cardCopy)) {
   Object.assign(copy[locale], {open, badgeAccount});
 }
 
-// Things description, copied from the pinned 0.6.2 registry for the portal's ten locales.
+// Things description, copied from the pinned 0.6.3 registry for the portal's ten locales.
 const thingsCopy = {
   en: "Catalog belongings and find where they are stored.",
   "zh-CN": "记录物品，查找它们的存放位置。",
