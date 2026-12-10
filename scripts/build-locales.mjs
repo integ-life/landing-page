@@ -39,7 +39,7 @@ const VISUAL_ROOT_LOCALES = ["zh-CN"];
 
 // path = URL path below the locale directory. lastmod is bumped by hand when the page changes.
 export const PAGES = [
-  { path: "", copy: portal.copy, meta: portal.meta, locales: LOCALES.map((l) => l.code), lastmod: "2026-12-09" },
+  { path: "", copy: portal.copy, meta: portal.meta, locales: LOCALES.map((l) => l.code), lastmod: "2026-12-10" },
   { path: "brand/", copy: brand.copy, meta: brand.meta, locales: ["en", "zh-CN"], lastmod: "2026-12-09" },
 ];
 // Single-language pages: listed in the sitemap, no alternates.

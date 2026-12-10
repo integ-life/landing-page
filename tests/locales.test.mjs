@@ -79,6 +79,17 @@ test('sitemap lists every language version with xhtml:link alternates', () => {
   }
 });
 
+test('the home pages link the core products and send the toys to games.integ.life/#toys (2026-12-10)', () => {
+  const core = ['app', 'chat', 'story', 'lang', 'tools', 'games', 'visual', 'lab', 'blog', 'fitness', 'snake', 'chess', 'chinese-chess', 'elements', '3d'];
+  for (const code of PAGES[0].locales) {
+    const html = read(urlPath(PAGES[0], code));
+    const hosts = new Set([...html.matchAll(/href="https:\/\/([a-z0-9-]+)\.integ\.life\//g)].map((m) => m[1]));
+    assert.deepEqual([...hosts].sort(), [...core].sort(), `${code} links exactly the core subdomains`);
+    assert.ok(html.includes('href="https://games.integ.life/#toys"'), `${code} points to the toys on Integ Games`);
+    assert.doesNotMatch(html, /assets\/toys\//, `${code} still loads toy card art`);
+  }
+});
+
 test('no private site is linked from the home pages', () => {
   for (const code of PAGES[0].locales) {
     assert.doesNotMatch(read(urlPath(PAGES[0], code)), /https:\/\/(family|notes|todo|money|people|calendar|pages)\.integ\.life/, code);

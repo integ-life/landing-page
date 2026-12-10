@@ -120,49 +120,10 @@
   .portal .manifesto p { padding-inline: .75rem; }
   .portal .identity-visual { gap: .75rem; }
 }
-/* Stress-relief toys: their own section under the Games card, one small card per toy. */
+/* The stress-relief toys live on Integ Games since 2026-12-10: one line under the product cards points there. */
 .portal .products { padding-bottom: clamp(2rem, 4vw, 3rem); }
-.portal .toys { padding-block: 0 clamp(3rem, 7vw, 5rem); }
-.portal .toys .section-heading { margin-bottom: 1.75rem; }
-.portal .toys .section-heading h2 { font-size: clamp(2.1rem, 6vw, 3.4rem); }
-.portal .toys .section-note { max-width: 26rem; }
-.portal .toy-grid {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem;
-  margin: 0; padding: 0; list-style: none;
-}
-.portal .toy-grid > li { display: flex; min-width: 0; }
-.portal .toy-card {
-  display: flex; flex-direction: column; gap: .2rem; width: 100%; min-width: 0;
-  padding: .45rem .45rem .7rem; border: 1px solid var(--line); border-radius: .5rem;
-  background: color-mix(in srgb, var(--paper) 90%, white); color: var(--ink); text-decoration: none;
-  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
-}
-:root[data-integ-theme="dark"] .portal .toy-card { background: var(--il-surface); }
-.portal .toy-card:hover, .portal .toy-card:focus-visible {
-  transform: translateY(-3px); border-color: var(--muted);
-  box-shadow: 0 10px 22px -16px color-mix(in srgb, var(--ink) 45%, transparent);
-}
-.portal .toy-card img {
-  display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover;
-  margin-bottom: .4rem; border-radius: .3rem; background: var(--paper-deep);
-}
-.portal .toy-name { padding-inline: .2rem; font-weight: 700; font-size: .95rem; line-height: 1.25; }
-.portal .toy-line { padding-inline: .2rem; color: var(--muted); font-size: .8rem; line-height: 1.4; }
-@media (min-width: 40rem) { .portal .toy-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 60rem) { .portal .toy-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; } }
-@media (min-width: 76rem) { .portal .toy-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-@media (prefers-reduced-motion: reduce) { .portal .toy-card { transition: none; } .portal .toy-card:hover { transform: none; } }
-/* Narrow screens: the first 8 toys, then a CSS-only "Show all" (every card stays in the HTML). */
-.portal .toys-more { display: none; }
-@media (max-width: 59.99rem) {
-  .portal .toys-toggle:not(:checked) ~ .toy-grid > li:nth-child(n + 9) { display: none; }
-  .portal .toys-toggle:not(:checked) ~ .toys-more {
-    display: flex; align-items: center; justify-content: center; width: 100%; min-height: 2.75rem;
-    margin-top: 1rem; padding: .5rem 1rem; border: 1px solid var(--ink); border-radius: 999px;
-    color: var(--ink); font-weight: 600; cursor: pointer;
-  }
-  .portal .toys-toggle:focus-visible ~ .toys-more { outline: 2px solid var(--ink); outline-offset: 3px; }
-}
+.portal .games-toys { margin: 1.5rem 0 0; font-weight: 600; }
+.portal .games-toys a { color: var(--ink); text-underline-offset: .2rem; }
 
 /* Link list of the other public sites. */
 .portal .more-sites { padding-block: 0 clamp(3rem, 7vw, 6rem); }

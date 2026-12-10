@@ -48,7 +48,7 @@
   <script src="/analytics.js?v=7" defer></script>
   <link rel="stylesheet" href="/vendor/integ-ui-0.6.4/styles.css">
 <link rel="stylesheet" href="/shared-layout.css?v=20261209-locales">
-<link rel="stylesheet" href="/portal.css?v=20261209-toys">
+<link rel="stylesheet" href="/portal.css?v=20261210-toys-moved">
 <script type="module" src="/shared-layout.js?v=0.6.4-locales"></script>
 </head>
   <body class="portal">
@@ -262,56 +262,7 @@
             <span class="card-action" data-copy="open">打开 ↗</span>
           </a>
         </div>
-      </section>
-
-      <section class="toys" id="toys" aria-labelledby="toys-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow" data-copy="toysEyebrow">游戏 / 小玩具</p>
-            <h2 id="toys-title" data-copy="toysTitle">解压小玩具。</h2>
-          </div>
-          <p class="section-note" data-copy="toysNote">36 个一屏就能玩的浏览器小玩具，每个都有自己的子域名。不用注册，不用下载，鼠标或手指都行。</p>
-        </div>
-        <input class="toys-toggle visually-hidden" type="checkbox" id="toys-all" />
-        <ul class="toy-grid">
-          <li><a class="toy-card" href="https://charge.integ.life/"><img src="/assets/toys/charge.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_charge">蓄力核爆</span><span class="toy-line" data-copy="toyLine_charge">按住，把一只河豚气成球，憋满两秒刺都飞了。</span></a></li>
-          <li><a class="toy-card" href="https://void.integ.life/"><img src="/assets/toys/void.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_void">黑洞收割</span><span class="toy-line" data-copy="toyLine_void">你的光标是黑洞，满屏杂物一路吸走。</span></a></li>
-          <li><a class="toy-card" href="https://smash.integ.life/"><img src="/assets/toys/smash.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_smash">暴力碎屏</span><span class="toy-line" data-copy="toyLine_smash">砸碎写着烦人词的钢化玻璃。</span></a></li>
-          <li><a class="toy-card" href="https://pop.integ.life/"><img src="/assets/toys/pop.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_pop">连锁泡泡</span><span class="toy-line" data-copy="toyLine_pop">一张捏不完的泡泡纸，总有一个捏不破。</span></a></li>
-          <li><a class="toy-card" href="https://knock.integ.life/"><img src="/assets/toys/knock.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_knock">电子木鱼</span><span class="toy-line" data-copy="toyLine_knock">敲木鱼，功德 +1。</span></a></li>
-          <li><a class="toy-card" href="https://purr.integ.life/"><img src="/assets/toys/purr.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_purr">云撸猫</span><span class="toy-line" data-copy="toyLine_purr">顺毛撸一只犯困的猫。小心肚皮。</span></a></li>
-          <li><a class="toy-card" href="https://squish.integ.life/"><img src="/assets/toys/squish.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_squish">捏捏团子</span><span class="toy-line" data-copy="toyLine_squish">捏、拉、压扁团子，看它慢慢回弹。</span></a></li>
-          <li><a class="toy-card" href="https://scratch.integ.life/"><img src="/assets/toys/scratch.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_scratch">刮一张</span><span class="toy-line" data-copy="toyLine_scratch">用硬币刮刮卡，多半中个带薪发呆。</span></a></li>
-          <li><a class="toy-card" href="https://peel.integ.life/"><img src="/assets/toys/peel.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_peel">撕膜</span><span class="toy-line" data-copy="toyLine_peel">撕掉新手机的出厂膜。</span></a></li>
-          <li><a class="toy-card" href="https://twirl.integ.life/"><img src="/assets/toys/twirl.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_twirl">转圈圈</span><span class="toy-line" data-copy="toyLine_twirl">横着一划，新裙子的裙摆甩成一个圆盘。</span></a></li>
-          <li><a class="toy-card" href="https://yoink.integ.life/"><img src="/assets/toys/yoink.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_yoink">抽桌布</span><span class="toy-line" data-copy="toyLine_yoink">猛抽桌布，我妈的碗一件都别碎。</span></a></li>
-          <li><a class="toy-card" href="https://silk.integ.life/"><img src="/assets/toys/silk.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_silk">丝滑</span><span class="toy-line" data-copy="toyLine_silk">拉一下真丝窗帘，松手看它荡回去。</span></a></li>
-          <li><a class="toy-card" href="https://crunch.integ.life/"><img src="/assets/toys/crunch.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_crunch">脆皮捏捏</span><span class="toy-line" data-copy="toyLine_crunch">按住脆皮捏捏，脆壳咔嚓裂开。</span></a></li>
-          <li><a class="toy-card" href="https://stamp.integ.life/"><img src="/assets/toys/stamp.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_stamp">已阅</span><span class="toy-line" data-copy="toyLine_stamp">划走一份文件，盖章：已阅。</span></a></li>
-          <li><a class="toy-card" href="https://pour.integ.life/"><img src="/assets/toys/pour.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_pour">满上</span><span class="toy-line" data-copy="toyLine_pour">大排档倒啤酒，七分酒，三分沫。</span></a></li>
-          <li><a class="toy-card" href="https://boom.integ.life/"><img src="/assets/toys/boom.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_boom">放一挂</span><span class="toy-line" data-copy="toyLine_boom">在禁放的院子里，点一挂鞭炮。</span></a></li>
-          <li><a class="toy-card" href="https://zip.integ.life/"><img src="/assets/toys/zip.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_zip">一拉到底</span><span class="toy-line" data-copy="toyLine_zip">拉开拉链，每个齿都咔哒一声。</span></a></li>
-          <li><a class="toy-card" href="https://chop.integ.life/"><img src="/assets/toys/chop.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_chop">刀工</span><span class="toy-line" data-copy="toyLine_chop">切黄瓜，又薄又匀师傅才点头。</span></a></li>
-          <li><a class="toy-card" href="https://scoop.integ.life/"><img src="/assets/toys/scoop.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_scoop">中间那一勺</span><span class="toy-line" data-copy="toyLine_scoop">半个西瓜一把勺，中间那勺留给你。</span></a></li>
-          <li><a class="toy-card" href="https://skip.integ.life/"><img src="/assets/toys/skip.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_skip">打水漂</span><span class="toy-line" data-copy="toyLine_skip">黄昏的湖边打水漂。</span></a></li>
-          <li><a class="toy-card" href="https://roll.integ.life/"><img src="/assets/toys/roll.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_roll">擀皮儿</span><span class="toy-line" data-copy="toyLine_roll">擀饺子皮，每一张我妈都要点评。</span></a></li>
-          <li><a class="toy-card" href="https://pan.integ.life/"><img src="/assets/toys/pan.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_pan">盘它</span><span class="toy-line" data-copy="toyLine_pan">手指画圈盘核桃，一圈算一天。</span></a></li>
-          <li><a class="toy-card" href="https://snip.integ.life/"><img src="/assets/toys/snip.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_snip">剪窗花</span><span class="toy-line" data-copy="toyLine_snip">折好的红纸剪一刀，展开就是八刀。</span></a></li>
-          <li><a class="toy-card" href="https://clack.integ.life/"><img src="/assets/toys/clack.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_clack">层层传导</span><span class="toy-line" data-copy="toyLine_clack">贴着组织架构的牛顿摆，只有“我”飞出去。</span></a></li>
-          <li><a class="toy-card" href="https://stack.integ.life/"><img src="/assets/toys/stack.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_stack">情绪稳定</span><span class="toy-line" data-copy="toyLine_stack">往卡皮巴拉头上摞橘子，它没有任何反应。</span></a></li>
-          <li><a class="toy-card" href="https://sweep.integ.life/"><img src="/assets/toys/sweep.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_sweep">扫一扫</span><span class="toy-line" data-copy="toyLine_sweep">把瓜子壳扫进簸箕，除了前面那条线。</span></a></li>
-          <li><a class="toy-card" href="https://cart.integ.life/"><img src="/assets/toys/cart.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_cart">吹卡带</span><span class="toy-line" data-copy="toyLine_cart">吹吹卡带，好了。原理不明。</span></a></li>
-          <li><a class="toy-card" href="https://fan.integ.life/"><img src="/assets/toys/fan.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_fan">莫生气</span><span class="toy-line" data-copy="toyLine_fan">打开折扇，把亲戚的问题扇走。</span></a></li>
-          <li><a class="toy-card" href="https://hop.integ.life/"><img src="/assets/toys/hop.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_hop">上发条</span><span class="toy-line" data-copy="toyLine_hop">拧铁皮青蛙的发条，别让它过三八线。</span></a></li>
-          <li><a class="toy-card" href="https://fog.integ.life/"><img src="/assets/toys/fog.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_fog">起雾了</span><span class="toy-line" data-copy="toyLine_fog">在起雾的公交车窗上画画，雾又长回来。</span></a></li>
-          <li><a class="toy-card" href="https://thread.integ.life/"><img src="/assets/toys/thread.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_thread">你眼神好</span><span class="toy-line" data-copy="toyLine_thread">奶奶说你眼神好，帮她穿个针。</span></a></li>
-          <li><a class="toy-card" href="https://split.integ.life/"><img src="/assets/toys/split.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_split">掰筷子</span><span class="toy-line" data-copy="toyLine_split">掰开一次性筷子：一根胖，一根瘦。</span></a></li>
-          <li><a class="toy-card" href="https://knot.integ.life/"><img src="/assets/toys/knot.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_knot">又缠上了</span><span class="toy-line" data-copy="toyLine_knot">解开有线耳机。放进口袋三秒，又缠上了。</span></a></li>
-          <li><a class="toy-card" href="https://kick.integ.life/"><img src="/assets/toys/kick.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_kick">踢毽子</span><span class="toy-line" data-copy="toyLine_kick">课间十分钟，踢毽子别让它落地。</span></a></li>
-          <li><a class="toy-card" href="https://sneak.integ.life/"><img src="/assets/toys/sneak.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_sneak">还不睡</span><span class="toy-line" data-copy="toyLine_sneak">被窝里看手机，走廊灯一亮就装睡。</span></a></li>
-          <li><a class="toy-card" href="https://pack.integ.life/"><img src="/assets/toys/pack.webp" alt="" width="320" height="200" loading="lazy" decoding="async" /><span class="toy-name" data-copy="toyName_pack">塞得下</span><span class="toy-line" data-copy="toyLine_pack">往后备箱塞行李，我妈总能再拿来一样。</span></a></li>
-        </ul>
-        <label class="toys-more" for="toys-all" data-copy="toysShowAll">展开全部 36 个</label>
+        <p class="games-toys"><a href="https://games.integ.life/#toys" data-copy="toysMoved">36 个解压小玩具搬到了 Integ Games →</a></p>
       </section>
 
       <section class="more-sites" id="more" aria-labelledby="more-title">
